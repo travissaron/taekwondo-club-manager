@@ -581,8 +581,8 @@ function db_migrate(): void {
     if ($tplCount === 0) {
         $now = now();
         $defaults = [
-            ['Tachi-Waza 1', 'Technical Standing', "1. Warm-up & Ukemi (10m)\n2. Gripping / Kumi-kata drills (10m)\n3. Uchikomi: 3x20 speed + 3x10 power (15m)\n4. Nage-komi / Moving throws (15m)\n5. Randori: 5x3m situational rounds (20m)\n6. Cool-down & Rei (5m)"],
-            ['Ne-Waza 1', 'Technical Groundwork', "1. Warm-up & Shrimping/Bridging (10m)\n2. Guard Passing: Knee-cut & Toreando drills (15m)\n3. Turtle Turnovers: Obi-tori-gaeshi & Sankaku (15m)\n4. Positional Ne-waza Randori: 6x3m (25m)\n5. Cool-down (5m)"],
+            ['Kyorugi & Footwork 1', 'Technical Standing', "1. Warm-up & Ukemi (10m)\n2. Gripping / Kumi-kata drills (10m)\n3. Uchikomi: 3x20 speed + 3x10 power (15m)\n4. Nage-komi / Moving throws (15m)\n5. Randori: 5x3m situational rounds (20m)\n6. Cool-down & Rei (5m)"],
+            ['Poomsae & Technique 1', 'Technical Groundwork', "1. Warm-up & Shrimping/Bridging (10m)\n2. Guard Passing: Knee-cut & Toreando drills (15m)\n3. Turtle Turnovers: Obi-tori-gaeshi & Sankaku (15m)\n4. Positional Ne-waza Randori: 6x3m (25m)\n5. Cool-down (5m)"],
             ['Endurance', 'Conditioning', "1. Dynamic mobility warm-up (10m)\n2. 4x4min high-pace Uchikomi/Nage-komi circuits (20m)\n3. 6x4min continuous Randori (1m rest) (30m)\n4. Core & grip endurance finisher (10m)"],
             ['Speed', 'Power & Speed', "1. CNS activation & sprint/plyo warm-up (10m)\n2. 10s all-out speed Uchikomi bursts x 8 (15m)\n3. Explosive Nage-komi on crash mat x 15 (15m)\n4. Reaction grip-fight rounds 6x1m (15m)\n5. Mobility cool-down (5m)"],
             ['Strength', 'Strength & S&C', "1. Warm-up & band activation (10m)\n2. Trap-Bar Deadlift / Squat: 4x5 (15m)\n3. Weighted Pull-ups / Gi-grip rows: 4x6 (15m)\n4. Overhead Press / Turkish Get-up: 3x8 (10m)\n5. Grip hangs & core (10m)"],
@@ -599,31 +599,23 @@ function db_migrate(): void {
 
 function fight_win_points_map(): array {
     return [
-        'Ippon' => 10,
-        'Wazari' => 5,
-        'Yuko' => 3,
-        'Koka' => 1,
-        'Hansokumake' => 10,
-        'Disqualification (Other / No Show)' => 10,
-        'Keikoku' => 5,
-        'Chui' => 3,
-        'Shido' => 1,
-        'Hantei' => 1,
+        'KO / TKO' => 10,
+        'Points Gap (PTG)' => 8,
+        'Points Decision' => 7,
+        'Superiority / Golden Round' => 5,
+        'Disqualification (Gam-jeom)' => 10,
+        'Walkover / Bye' => 3,
     ];
 }
 
 function fight_loss_points_map(): array {
     return [
-        'Ippon' => 0,
-        'Wazari' => 0,
-        'Yuko' => 0,
-        'Koka' => 0,
-        'Hansokumake' => 0,
-        'Disqualification (Other / No Show)' => 0,
-        'Keikoku' => 0,
-        'Chui' => 0,
-        'Shido' => 0,
-        'Hantei' => 0,
+        'KO / TKO' => 0,
+        'Points Gap (PTG)' => 0,
+        'Points Decision' => 0,
+        'Superiority / Golden Round' => 0,
+        'Disqualification (Gam-jeom)' => 0,
+        'Walkover / Bye' => 0,
     ];
 }
 
@@ -640,18 +632,13 @@ function fight_calculate_points(string $outcome, string $method): int {
 function fight_rank_options(): array {
     return [
         '' => '— Not Specified (Use Unmodified Points) —',
-        '6th Kyu (White)' => '6th Kyu — White Belt (Rokkyu)',
-        '5th Kyu (Yellow)' => '5th Kyu — Yellow Belt (Go-Kyu)',
-        '4th Kyu (Orange)' => '4th Kyu — Orange Belt (Yon-Kyu)',
-        '3rd Kyu (Green)' => '3rd Kyu — Green Belt (San-Kyu)',
-        '2nd Kyu (Blue)' => '2nd Kyu — Blue Belt (Ni-Kyu)',
-        '1st Kyu (Brown)' => '1st Kyu — Brown Belt (Ik-Kyu)',
-        '1st Dan (Shodan)' => '1st Dan — Black Belt (Shodan)',
-        '2nd Dan (Nidan)' => '2nd Dan — Black Belt (Nidan)',
-        '3rd Dan (Sandan)' => '3rd Dan — Black Belt (Sandan)',
-        '4th Dan (Yondan)' => '4th Dan — Black Belt (Yondan)',
-        '5th Dan (Godan)' => '5th Dan — Black Belt (Godan)',
-        '6th Dan+ (Kodansha)' => '6th Dan+ — Red & White / Red Belt (Kodansha)',
+        'White / Yellow Belt' => '10th–7th Kup (White / Yellow)',
+        'Green / Blue Belt' => '6th–3rd Kup (Green / Blue)',
+        'Red / Poom Belt' => '2nd–1st Kup (Red / Poom)',
+        '1st Dan' => '1st Dan / Poom (Black Belt)',
+        '2nd Dan' => '2nd Dan (Black Belt)',
+        '3rd Dan' => '3rd Dan (Black Belt)',
+        '4th Dan+' => '4th Dan+ (Master)',
     ];
 }
 
@@ -659,42 +646,35 @@ function fight_rank_level(?string $rank): ?int {
     if ($rank === null || trim($rank) === '') return null;
     $r = strtolower(trim($rank));
     $map = [
-        'white' => 0, 'foundations' => 0, '6th-kyu' => 0, '6th kyu (white)' => 0, 'rokkyu' => 0,
-        '5th-kyu' => 1, '5th kyu (yellow)' => 1, 'yellow' => 1, 'go-kyu' => 1,
-        '4th-kyu' => 2, '4th kyu (orange)' => 2, 'orange' => 2, 'yon-kyu' => 2,
-        '3rd-kyu' => 3, '3rd kyu (green)' => 3, 'green' => 3, 'san-kyu' => 3,
-        '2nd-kyu' => 4, '2nd kyu (blue)' => 4, 'blue' => 4, 'ni-kyu' => 4,
-        '1st-kyu' => 5, '1st kyu (brown)' => 5, 'brown' => 5, 'ik-kyu' => 5,
-        '1st-dan' => 6, '1st dan (shodan)' => 6, 'shodan' => 6, 'black' => 6,
-        '2nd-dan' => 7, '2nd dan (nidan)' => 7, 'nidan' => 7,
-        '3rd-dan' => 8, '3rd dan (sandan)' => 8, 'sandan' => 8,
-        '4th-dan' => 9, '4th dan (yondan)' => 9, 'yondan' => 9,
-        '5th-dan' => 10, '5th dan (godan)' => 10, 'godan' => 10,
-        '6th-dan' => 11, '6th-dan+' => 11, '6th dan+ (kodansha)' => 11, 'kodansha' => 11,
-        '7th-dan' => 11, '8th-dan' => 11, '9th-dan' => 11, '10th-dan' => 11,
-        'rokudan' => 11, 'shichidan' => 11, 'hachidan' => 11, 'kudan' => 11, 'judan' => 11,
+        'white' => 0, 'yellow' => 0, 'white / yellow belt' => 0, '10th-kup' => 0, '9th-kup' => 0, '8th-kup' => 0, '7th-kup' => 0,
+        'green' => 1, 'blue' => 1, 'green / blue belt' => 1, '6th-kup' => 1, '5th-kup' => 1, '4th-kup' => 1, '3rd-kup' => 1,
+        'red' => 2, 'poom' => 2, 'red / poom belt' => 2, '2nd-kup' => 2, '1st-kup' => 2,
+        '1st-dan' => 3, '1st dan' => 3, 'black' => 3,
+        '2nd-dan' => 4, '2nd dan' => 4,
+        '3rd-dan' => 5, '3rd dan' => 5,
+        '4th-dan' => 6, '4th dan+' => 6,
     ];
     return $map[$r] ?? null;
 }
 
 function fight_rank_option_for_slug(?string $rank): string {
     $lvl = fight_rank_level($rank);
-    if ($lvl === null) return '6th Kyu (White)';
+    if ($lvl === null) return 'White / Yellow Belt';
     foreach (fight_rank_options() as $optKey => $optLabel) {
         if ($optKey !== '' && fight_rank_level($optKey) === $lvl) {
             return $optKey;
         }
     }
-    return '6th Kyu (White)';
+    return 'White / Yellow Belt';
 }
 
 /** Rank-Modified Competition Points Matrix (UWA / Judo Australia 2025 Grading Scale: -2 to +2 Grades) */
 function fight_rank_modified_matrix(): array {
     return [
-        'Ippon' => [-2 => 5, -1 => 7, 0 => 10, 1 => 15, 2 => 20],
-        'Waza-ari' => [-2 => 3, -1 => 5, 0 => 7, 1 => 10, 2 => 15],
-        'Yuko' => [-2 => 1, -1 => 3, 0 => 5, 1 => 7, 2 => 10],
-        'Golden Score / Minor' => [-2 => 1, -1 => 2, 0 => 3, 1 => 4, 2 => 5],
+        'KO / TKO' => [-2 => 5, -1 => 7, 0 => 10, 1 => 15, 2 => 20],
+        'Points Gap / Decision' => [-2 => 3, -1 => 5, 0 => 7, 1 => 10, 2 => 15],
+        'Superiority / Golden' => [-2 => 1, -1 => 3, 0 => 5, 1 => 7, 2 => 10],
+        'Walkover / Minor' => [-2 => 1, -1 => 2, 0 => 3, 1 => 4, 2 => 5],
     ];
 }
 
@@ -712,19 +692,16 @@ function fight_calculate_modified_points(string $outcome, string $method, ?strin
     $matrix = fight_rank_modified_matrix();
     $m = strtolower(trim($method));
 
-    if (in_array($m, ['ippon', 'hansokumake', 'disqualification (other / no show)'], true)) {
-        return $matrix['Ippon'][$diff];
+    if (str_contains($m, 'ko') || str_contains($m, 'disqualification')) {
+        return $matrix['KO / TKO'][$diff];
     }
-    if (in_array($m, ['wazari', 'waza-ari', 'keikoku'], true)) {
-        return $matrix['Waza-ari'][$diff];
+    if (str_contains($m, 'points')) {
+        return $matrix['Points Gap / Decision'][$diff];
     }
-    if ($m === 'yuko') {
-        return $matrix['Yuko'][$diff];
+    if (str_contains($m, 'superiority') || str_contains($m, 'golden')) {
+        return $matrix['Superiority / Golden'][$diff];
     }
-    if (in_array($m, ['koka', 'chui', 'shido', 'hantei', 'golden score'], true)) {
-        return $matrix['Golden Score / Minor'][$diff];
-    }
-    return fight_calculate_points($outcome, $method);
+    return $matrix['Walkover / Minor'][$diff] ?? fight_calculate_points($outcome, $method);
 }
 
 /** Compute exact age, competition calendar-year age, and Veterans / Masters eligibility (30+ M1/F1–M11/F11) */
@@ -1255,26 +1232,19 @@ function user_fights_list(int $userId): array {
 
 function fight_rulesets(): array {
     return [
-        'IJF' => 'IJF (International Judo Federation)',
-        'All-Japan' => 'All-Japan / Kodokan (Leg Grabs Allowed)',
-        'Kosen' => 'Kosen Judo (高専柔道 — Extended Ne-Waza & Guard Pulls)',
-        'Freestyle Judo' => 'Freestyle Judo / Open Rules',
-        'Batsugun Line-Up' => 'Batsugun Line-Up (By Ippon Only)',
-        'Dojo Ad-Hoc Shiai' => 'Dojo Ad-Hoc Shiai',
-        'Cross-Art / BJJ / MMA' => 'Cross-Art / BJJ / MMA',
+        'WT' => 'World Taekwondo (WT — Best of 3)',
+        'WT-Cumulative' => 'WT (Cumulative Points)',
+        'ITF' => 'ITF (Light / Semi-Contact)',
+        'Dojang' => 'Dojang Sparring / Kyorugi',
     ];
 }
 
 function fight_ruleset_version_presets(): array {
     return [
-        '2025-01 (2025–2028 Cycle · Yuko restored)',
-        '2022-01 (2022–2024 Cycle · Ippon/Waza-ari)',
-        '2017-01 (2017–2021 Cycle · No Yuko)',
-        '2010-01 (2010–2016 Cycle · Yuko / Leg Grab Restrictions)',
-        '2009-01 (Pre-2009 · Yuko, Koka, Chui, Keikoku, Leg Grabs)',
-        'Kodokan Traditional (Open Rules + Leg Grabs)',
-        'Latest + Leg Grabs Allowed',
-        'Latest - Chokes/Armlocks (Junior U13)',
+        'WT 2022+ (Best of 3 System)',
+        'WT 2017–2021 (Cumulative)',
+        'ITF Continuous Sparring',
+        'Cadet / Junior Rules',
     ];
 }
 
@@ -1910,10 +1880,10 @@ function performance_metric_presets(): array {
             ['name' => 'Standing Broad Jump', 'unit' => 'cm', 'includes_bw' => false],
             ['name' => 'Medicine Ball Chest Pass', 'unit' => 'm', 'includes_bw' => false],
         ],
-        'Grip & Judo Specific' => [
+        'Kicking & Sport Specific' => [
             ['name' => 'Gi Dead Hang', 'unit' => 'sec', 'includes_bw' => false],
-            ['name' => '30s Uchikomi Speed', 'unit' => 'reps', 'includes_bw' => false],
-            ['name' => '60s Nage-Komi', 'unit' => 'reps', 'includes_bw' => false],
+            ['name' => '30s Turning Kick Speed', 'unit' => 'reps', 'includes_bw' => false],
+            ['name' => '60s Padwork Combinations', 'unit' => 'reps', 'includes_bw' => false],
             ['name' => 'Rope Climb', 'unit' => 'sec', 'includes_bw' => false],
             ['name' => "Farmer's Walk Load", 'unit' => 'kg', 'includes_bw' => false],
         ],
@@ -2601,6 +2571,20 @@ function club_defaults(): array {
         'sensei_hanko_default_path' => '',
         'club_emblem_path' => '',
         'landing_poster_path' => '',
+        'portal_locale' => 'en',
+        'term_venue' => 'Dojang',
+        'term_instructor' => 'Sabumnim',
+        'term_instructors' => 'Sabumnim',
+        'term_floor' => 'dojang floor',
+        'term_member' => 'Student',
+        'term_members' => 'Students',
+        'term_bout' => 'Sparring',
+        'term_sparring' => 'Kyorugi',
+        'nav_curriculum' => 'Curriculum',
+        'nav_club_menu' => '{venue}',
+        'nav_store' => '{venue} Store',
+        'nav_kiosk' => '{venue} Kiosk',
+        'nav_instructor_portal' => '{instructor} Portal',
         'update_manifest_url' => env('JUDO_UPDATE_MANIFEST_URL', ''),
     ];
 }
@@ -2643,7 +2627,7 @@ function club_image(string $type): string {
         'kakuin' => ['kakuin_image_path', 'img/hanko-kakuin-placeholder.svg'],
         'sensei_hanko' => ['sensei_hanko_default_path', 'img/hanko-sensei-placeholder.svg'],
         'emblem' => ['club_emblem_path', 'img/club-emblem-placeholder.svg'],
-        'poster' => ['landing_poster_path', 'img/gokyo-poster.jpg'],
+        'poster' => ['landing_poster_path', 'img/tkd-poster.svg'],
     ];
     if (!isset($map[$type])) return asset('img/club-emblem-placeholder.svg');
     [$settingKey, $defaultRel] = $map[$type];

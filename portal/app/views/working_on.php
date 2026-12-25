@@ -12,15 +12,15 @@ $qSuffix = $isOther ? '?user_id=' . (int)$targetUser['id'] : '';
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Current Techniques
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Current Techniques Working On
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Current Techniques Working On
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Skill Acquisition &amp; Deliberate Practice · 重点練習</div>
+  <div class="eyebrow">Skill Acquisition &amp; Deliberate Practice</div>
   <h1>Current Techniques Working On — <?= e($targetUser['name']) ?></h1>
   <p class="lede">
     Track specific throws, holds, transitions, or kata elements you are actively refining, with clear objectives, start/end dates, and mastery outcomes.
@@ -121,7 +121,7 @@ $qSuffix = $isOther ? '?user_id=' . (int)$targetUser['id'] : '';
 
         <label>
           Technique / Focus Title
-          <input type="text" name="title" list="wt-tech-list" required placeholder="e.g. Left-Side Ippon Seoi Nage, Knee-Cut Guard Pass" class="input-text">
+          <input type="text" name="title" list="wt-tech-list" required placeholder="e.g. Dollyo Chagi (Turning Kick), Dwit Chagi Counter" class="input-text">
           <datalist id="wt-tech-list">
             <?php foreach ($techniqueNames as $tn): ?>
               <option value="<?= e($tn) ?>"></option>

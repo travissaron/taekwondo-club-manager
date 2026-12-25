@@ -15,14 +15,14 @@ $weightClasses = judo_weight_classes();
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; My Profile &amp; Credentials
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; My Profile &amp; Credentials
 </div>
 
 <div class="mod-head">
   <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
     <?= user_avatar_html($user, 82) ?>
     <div>
-      <div class="eyebrow">Judoka &amp; Instructor Profile · 履歴書</div>
+      <div class="eyebrow">Judoka &amp; Instructor Profile</div>
       <h1 style="margin-bottom:6px;"><?= e($user['name']) ?></h1>
       <p class="lede" style="margin-bottom:0;">
         Account Role: <strong><?= e(format_user_role_badge($user)) ?></strong> ·

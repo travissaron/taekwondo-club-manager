@@ -14,11 +14,11 @@ function time_to_sec(string $t): int {
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Shimmeisho-no-Waza (新名称の技)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Shimmeisho-no-Waza (新名称の技)
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Extended Kodokan Throwing &amp; Grappling Taxonomy · 新名称の技</div>
+  <div class="eyebrow">Extended Kodokan Throwing &amp; Grappling Taxonomy</div>
   <h1>Shimmeisho-no-Waza, Kodokan 67 &amp; Kodokan 100</h1>
   <p class="lede">
     Complete reference of throws and techniques beyond the 40 classical <a href="<?= e(url('/gokyo')) ?>">Gokyo-no-Waza</a>:

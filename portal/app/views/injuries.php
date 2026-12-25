@@ -10,19 +10,17 @@ $qSuffix = $isOther ? '?user_id=' . (int)$targetUser['id'] : '';
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Injury &amp; Interventions
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Injury &amp; Interventions
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Injury &amp; Interventions
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Mat Safety, Recovery &amp; Return-to-Tatami · 怪我・リハビリ管理</div>
+  <div class="eyebrow"><?= e(t('injuries.eyebrow')) ?></div>
   <h1>Injury &amp; Interventions — <?= e($targetUser['name']) ?></h1>
-  <p class="lede">
-    Track injuries, mat modifications, physiotherapy or medical interventions, and clearance dates so Senseis and training partners can keep you safe on the tatami.
-  </p>
+  <p class="lede"><?= e(t('injuries.lede')) ?></p>
 </div>
 
 <div class="two-col">

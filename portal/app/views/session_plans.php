@@ -13,14 +13,14 @@ foreach ($templates as $t) {
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Session Plans &amp; Templates
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Session Plans &amp; Templates
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Structured Coaching &amp; Plan vs Actual · 指導計画</div>
+  <div class="eyebrow"><?= e(t('session_plans.eyebrow')) ?></div>
   <h1>Session Plans &amp; Templates</h1>
   <p class="lede">
-    Select from the 6 training templates (<strong>Tachi-Waza 1</strong>, <strong>Ne-Waza 1</strong>, <strong>Endurance</strong>, <strong>Speed</strong>, <strong>Strength</strong>, <strong>Flexibility</strong>), customize for a group or individual, and record <strong>Plan vs Actual</strong> outcomes after the session.
+    Select from the 6 training templates (<strong>Kyorugi &amp; Footwork</strong>, <strong>Poomsae &amp; Technique</strong>, <strong>Endurance</strong>, <strong>Speed</strong>, <strong>Strength</strong>, <strong>Flexibility</strong>), customise for a group or individual, and record <strong>Plan vs Actual</strong> outcomes after the session.
   </p>
 </div>
 
@@ -147,7 +147,7 @@ foreach ($templates as $t) {
         </label>
 
         <label id="sp-user-wrap" style="<?= $isSensei ? 'display:none;' : '' ?>">
-          Target Judoka
+          Target <?= e(term('member')) ?>
           <select name="user_id" class="select-box">
             <?php if ($isSensei): ?>
               <?php foreach ($members as $m): ?>
@@ -159,7 +159,7 @@ foreach ($templates as $t) {
           </select>
         </label>
 
-        <label>Plan Title <input type="text" name="title" id="sp-title-input" required placeholder="e.g. Wednesday Tachi-Waza 1" class="input-text"></label>
+        <label>Plan Title <input type="text" name="title" id="sp-title-input" required placeholder="e.g. Wednesday Kyorugi &amp; Footwork" class="input-text"></label>
         <label>Planned Drills &amp; Exercises <textarea name="planned_drills" id="sp-drills-input" rows="7" required placeholder="Select a template above or enter drills..."></textarea></label>
         <button type="submit" class="btn primary">+ Save Session Plan</button>
       </form>

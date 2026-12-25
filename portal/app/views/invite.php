@@ -7,7 +7,7 @@
       <div class="auth-seal">
         <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" width="60" height="60" class="hanko-seal-stamp" alt="Dojo Kaku-in Seal">
       </div>
-      <div class="eyebrow">Dojo Invitation · 入門</div>
+      <div class="eyebrow"><?= e(term('venue')) ?> Invitation</div>
       <h1>Welcome, <?= e($inviteUser['name']) ?></h1>
       <p class="lede">You have been invited to track your progress on the Judo Grading Syllabus. Set your password to activate your account.</p>
     </div>

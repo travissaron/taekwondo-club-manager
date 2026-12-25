@@ -15,7 +15,7 @@ $cats = ['Gi / Uniform', 'Belts', 'Patches', 'Books', 'Merch', 'Membership', 'Ev
 
 <div class="crumbs">
   <?php if ($user && !in_array($user['role'], ['store', 'event_guest'], true)): ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Dojo Store &amp; Memberships
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Dojo Store &amp; Memberships
   <?php else: ?>
     Dojo Store &amp; Memberships
   <?php endif; ?>

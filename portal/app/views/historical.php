@@ -5,11 +5,11 @@ $katori = $historical['katori_shinto_ryu'];
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Historical Forms (古流武術)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Historical Forms (古流武術)
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Classical Koryū Martial Lineage · 古流・歴史的武術</div>
+  <div class="eyebrow">Classical Koryū Martial Lineage</div>
   <h1>Historical Forms — Classical Japanese Bugei &amp; Kappō</h1>
   <p class="lede">
     Study of the classical <em>Koryū</em> (古流) martial traditions that preceded and shaped modern Budō —
@@ -28,7 +28,7 @@ $katori = $historical['katori_shinto_ryu'];
 <div class="panel" id="tenjin-shinyo-ryu">
   <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
     <div>
-      <div class="eyebrow" style="margin-bottom:4px;">Direct Kodokan Parent School · 古流柔術</div>
+      <div class="eyebrow" style="margin-bottom:4px;">Direct Kodokan Parent School</div>
       <h2 style="margin:0;"><?= e($tsr['name']) ?></h2>
     </div>
     <span class="kanji-title" style="font-size:22px;"><?= e($tsr['kanji']) ?></span>
@@ -130,7 +130,7 @@ $katori = $historical['katori_shinto_ryu'];
 <div class="panel" id="katori-shinto-ryu">
   <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
     <div>
-      <div class="eyebrow" style="margin-bottom:4px;">Comprehensive Classical Martial Tradition · 総合武術</div>
+      <div class="eyebrow" style="margin-bottom:4px;">Comprehensive Classical Martial Tradition</div>
       <h2 style="margin:0;"><?= e($katori['name']) ?></h2>
     </div>
     <span class="kanji-title" style="font-size:22px;"><?= e($katori['kanji']) ?></span>

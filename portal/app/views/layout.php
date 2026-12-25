@@ -45,14 +45,14 @@ function render(string $view, array $vars = []): void {
       <?php if (!empty($_SESSION['kiosk_unlocked'])): ?>
         <span class="badge" style="background:var(--warn); color:#1a180e; font-weight:700;">🔒 Kiosk Mode Locked</span>
       <?php elseif ($currentUser && ($currentUser['role'] ?? 'member') === 'store'): ?>
-        <a href="<?= e(url('/store')) ?>" class="<?= ($view === 'store') ? 'active' : '' ?>">Dojo Store</a>
+        <a href="<?= e(url('/store')) ?>" class="<?= ($view === 'store') ? 'active' : '' ?>"><?= e(term('nav_store')) ?></a>
         <a href="<?= e(url('/profile')) ?>" class="<?= ($view === 'profile') ? 'active' : '' ?>">Profile</a>
         <form method="post" action="<?= e(url('/logout')) ?>" class="inline">
           <?= csrf_field() ?>
           <button class="link logout-link" type="submit">Sign out</button>
         </form>
       <?php elseif ($currentUser): ?>
-        <a href="<?= e(url('/')) ?>" class="<?= ($view === 'index' || $view === 'grade') ? 'active' : '' ?>" <?= ($view === 'index' || $view === 'grade') ? 'aria-current="page"' : '' ?>>Syllabus</a>
+        <a href="<?= e(url('/')) ?>" class="<?= ($view === 'index' || $view === 'grade') ? 'active' : '' ?>" <?= ($view === 'index' || $view === 'grade') ? 'aria-current="page"' : '' ?>><?= e(term('nav_curriculum')) ?></a>
         <details class="nav-drop">
           <summary class="<?= in_array($view, ['fights','training','working_on','journal','gallery','injuries','session_plans','reviews'], true) ? 'active' : '' ?>">Training ▾</summary>
           <div class="nav-drop-menu">
@@ -74,22 +74,22 @@ function render(string $view, array $vars = []): void {
           </div>
         </details>
         <details class="nav-drop">
-          <summary class="<?= in_array($view, ['calendar','events','store','kiosk','certificate'], true) ? 'active' : '' ?>">Dojo ▾</summary>
+          <summary class="<?= in_array($view, ['calendar','events','store','kiosk','certificate'], true) ? 'active' : '' ?>"><?= e(term('nav_club_menu')) ?> ▾</summary>
           <div class="nav-drop-menu">
             <a href="<?= e(url('/calendar')) ?>" class="<?= ($view === 'calendar') ? 'active' : '' ?>">Calendar</a>
             <span class="nav-sep" aria-hidden="true">|</span>
             <a href="<?= e(url('/events')) ?>" class="<?= ($view === 'events') ? 'active' : '' ?>">Events</a>
             <span class="nav-sep" aria-hidden="true">|</span>
-            <a href="<?= e(url('/store')) ?>" class="<?= ($view === 'store') ? 'active' : '' ?>">Dojo Store</a>
+            <a href="<?= e(url('/store')) ?>" class="<?= ($view === 'store') ? 'active' : '' ?>"><?= e(term('nav_store')) ?></a>
             <span class="nav-sep" aria-hidden="true">|</span>
-            <a href="<?= e(url('/kiosk')) ?>" class="<?= ($view === 'kiosk') ? 'active' : '' ?>">Dojo Kiosk</a>
+            <a href="<?= e(url('/kiosk')) ?>" class="<?= ($view === 'kiosk') ? 'active' : '' ?>"><?= e(term('nav_kiosk')) ?></a>
             <span class="nav-sep" aria-hidden="true">|</span>
             <a href="<?= e(url('/certificate')) ?>" class="<?= ($view === 'certificate') ? 'active' : '' ?>">Grading Slip</a>
           </div>
         </details>
         <a href="<?= e(url('/profile')) ?>" class="<?= ($view === 'profile') ? 'active' : '' ?>" <?= ($view === 'profile') ? 'aria-current="page"' : '' ?>>Profile</a>
         <?php if (user_is_sensei($currentUser)): ?>
-          <a href="<?= e(url('/admin')) ?>" class="pill sensei-pill <?= str_starts_with($view, 'admin') ? 'active' : '' ?>" <?= str_starts_with($view, 'admin') ? 'aria-current="page"' : '' ?>>Sensei Portal</a>
+          <a href="<?= e(url('/admin')) ?>" class="pill sensei-pill <?= str_starts_with($view, 'admin') ? 'active' : '' ?>" <?= str_starts_with($view, 'admin') ? 'aria-current="page"' : '' ?>><?= e(term('nav_instructor_portal')) ?></a>
         <?php endif; ?>
         <button type="button" id="a11y-bar-toggle" class="a11y-toggle-btn" aria-expanded="false" aria-controls="a11y-bar" title="Accessibility display options">
           <span aria-hidden="true">♿</span> A11y
@@ -108,8 +108,8 @@ function render(string $view, array $vars = []): void {
         <button type="button" id="a11y-bar-toggle" class="a11y-toggle-btn" aria-expanded="false" aria-controls="a11y-bar" title="Accessibility display options">
           <span aria-hidden="true">♿</span> A11y
         </button>
-        <a href="<?= e(url('/store')) ?>">Dojo Store</a>
-        <a href="<?= e(url('/kiosk')) ?>">Dojo Kiosk</a>
+        <a href="<?= e(url('/store')) ?>"><?= e(term('nav_store')) ?></a>
+        <a href="<?= e(url('/kiosk')) ?>"><?= e(term('nav_kiosk')) ?></a>
         <a href="<?= e(url('/verify')) ?>">Verify Certificate</a>
         <a href="<?= e(url('/login')) ?>" class="btn">Sign In</a>
       <?php endif; ?>
@@ -134,7 +134,7 @@ function render(string $view, array $vars = []): void {
 
   <?php if ($currentUser && empty($_SESSION['kiosk_unlocked']) && !in_array($currentUser['role'] ?? 'member', ['store', 'event_guest'], true)): ?>
   <nav class="subnav-bar" aria-label="Technical Curriculum Navigation">
-    <span class="subnav-label">Curriculum · 태권도</span>
+    <span class="subnav-label"><?= e(term('nav_curriculum')) ?></span>
     <a href="<?= e(url('/fundamentals')) ?>" class="<?= ($view === 'fundamentals') ? 'active' : '' ?>" <?= ($view === 'fundamentals') ? 'aria-current="page"' : '' ?>>Tenets &amp; Etiquette</a>
     <a href="<?= e(url('/kibon')) ?>" class="<?= ($view === 'kibon') ? 'active' : '' ?>" <?= ($view === 'kibon') ? 'aria-current="page"' : '' ?>>Kibon (Basics)</a>
     <a href="<?= e(url('/kata')) ?>" class="<?= ($view === 'kata') ? 'active' : '' ?>" <?= ($view === 'kata') ? 'aria-current="page"' : '' ?>>Poomsae</a>
@@ -176,7 +176,7 @@ function render(string $view, array $vars = []): void {
     <div class="footer-legal">
       <div class="footer-hanko">
         <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" alt="<?= e($clubName) ?> Dojang Seal" width="46" height="46" class="hanko-seal-stamp" loading="lazy">
-        <span><?= e(club_setting('kakuin_label', 'Official Dojang Seal · 태권도')) ?></span>
+        <span><?= e(club_setting('kakuin_label', 'Official Dojang Seal')) ?></span>
       </div>
       <span><?= e($clubName) ?> · <?= e(club_setting('footer_note')) ?> · <a href="<?= e(url('/verify')) ?>">Verify a Certificate</a></span>
       <span style="margin-left:auto; font-weight:500;">Taekwondo Club Manager v<?= e(APP_VERSION) ?></span>
@@ -218,7 +218,7 @@ function user_avatar_html(array $u, int $size = 64): string {
     $beltName = $g['belt'] ?? ucfirst(str_replace('-', ' ', $rank)) . ' Belt';
     $sizeCls = ($size >= 64) ? 'avatar-lg' : (($size >= 38) ? 'avatar-md' : 'avatar-sm');
     $advCls = !empty($u['advanced_track']) ? ' avatar-adv' : '';
-    $name = $u['name'] ?? 'Judoka';
+    $name = $u['name'] ?? term('member');
     $title = e($name . ' — ' . $beltName);
     $style = 'width:' . $size . 'px; height:' . $size . 'px; --avatar-belt:' . e($beltColor) . ';';
 

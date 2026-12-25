@@ -3,11 +3,11 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Sensei &amp; Admin Portal
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Sensei &amp; Admin Portal
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Dojo Instructor &amp; Admin Administration · 師範</div>
+  <div class="eyebrow"><?= e(term('venue')) ?> <?= e(term('instructor')) ?> &amp; Admin Administration</div>
   <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
     <div>
       <h1>Sensei Portal — Dojo Roster, Roll-Call &amp; Assessments</h1>
@@ -32,7 +32,7 @@
     <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
       <p class="small muted">
         Tick the students present on the mat below to credit verified attendance directly to their Training Logs, or open the
-        <a href="<?= e(url('/kiosk')) ?>" class="bold">📱 Dojo Entrance Tablet Kiosk</a> so arriving students can sign themselves in on a tablet at the door.
+        <a href="<?= e(url('/kiosk')) ?>" class="bold">📱 <?= e(term('venue')) ?> Entrance Tablet Kiosk</a> so arriving students can sign themselves in on a tablet at the door.
       </p>
       <form method="post" action="<?= e(url('/admin')) ?>" class="stack">
         <?= csrf_field() ?>

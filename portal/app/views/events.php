@@ -8,11 +8,11 @@ $isSensei = user_is_sensei($user);
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Events Manager
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Events Manager
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Tournaments, Gradings, Seminars &amp; Club Events · 行事・大会</div>
+  <div class="eyebrow">Tournaments, Gradings, Seminars &amp; Club Events</div>
   <h1>Dojo Events Manager</h1>
   <p class="lede">
     Browse upcoming tournaments, gradings, seminars, and club events, and register with one click.

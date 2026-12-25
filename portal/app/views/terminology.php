@@ -3,28 +3,28 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Terminology &amp; Referee Rules
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Terminology &amp; Commands
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Dojo Vocabulary &amp; Competition Rules · 用語集</div>
-  <h1>Japanese Terminology &amp; Referee Signals</h1>
+  <div class="eyebrow"><?= e(term('venue')) ?> Vocabulary &amp; Competition Commands</div>
+  <h1>Terminology &amp; Commands</h1>
   <p class="lede">
-    Essential Japanese terms, commands, and referee rules required for Senior Kyu and Dan examinations.
+    Essential Korean terms, stances, and referee commands used in Taekwondo.
   </p>
 </div>
 
 <div class="panel">
   <div class="search-wrap">
-    <input type="text" id="term-search" placeholder="Search terminology (Japanese, Romaji, English)..." class="term-search-box">
+    <input type="text" id="term-search" placeholder="Search terminology (Hangul, Romanized, English)..." class="term-search-box">
   </div>
 
   <div class="throw-table-wrap">
     <table class="throw-table" id="terms-table">
       <thead>
         <tr>
-          <th>Kanji / Kana</th>
-          <th>Rōmaji</th>
+          <th>Hangul</th>
+          <th>Romanized</th>
           <th>English Meaning</th>
         </tr>
       </thead>

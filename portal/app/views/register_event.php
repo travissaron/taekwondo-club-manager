@@ -2,7 +2,7 @@
 /** @var ?string $error */
 ?>
 <div class="auth-card" style="max-width:520px; margin:24px auto;">
-  <div class="eyebrow" style="margin-bottom:4px;">Guest &amp; Competitor Access · 大会登録</div>
+  <div class="eyebrow" style="margin-bottom:4px;">Guest &amp; Competitor Access</div>
   <h1 style="margin-top:0;">Event Registration Account</h1>
   <p class="small muted">
     Create an <strong>Event Registration</strong> profile to register for <?= e(club_setting('club_name')) ?> tournaments, seminars, and open-mat events without needing full club grading syllabus access.

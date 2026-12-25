@@ -10,11 +10,11 @@ $prevReview = $reviews[1] ?? null;
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Periodic Reviews
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Periodic Reviews
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Self-Serve &amp; Sensei Goal Alignment · 定期レビュー</div>
+  <div class="eyebrow"><?= e(t('reviews.eyebrow')) ?></div>
   <h1>Periodic Reviews (Group &amp; Individual)</h1>
   <p class="lede">
     Self-serve online periodic reviews (not intended for class time): set goals, record current level (grade, ranking, competition performance), outline steps to achieve goals, identify what needs work, and compare against your last review.

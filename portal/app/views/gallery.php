@@ -21,19 +21,17 @@ if (!function_exists('gallery_youtube_id')) {
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Video &amp; Photo Gallery
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Video &amp; Photo Gallery
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Video &amp; Photo Gallery
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Training Clips, Photos &amp; Technical Annotations · 映像・写真ギャラリー</div>
+  <div class="eyebrow"><?= e(t('gallery.eyebrow')) ?></div>
   <h1>Video &amp; Photo Gallery — <?= e($targetUser['name']) ?></h1>
-  <p class="lede">
-    Upload training photos or videos (or link YouTube clips), share with your Sensei or the club, and add timestamped coaching comments &amp; annotations.
-  </p>
+  <p class="lede"><?= e(t('gallery.lede')) ?></p>
 </div>
 
 <div class="two-col">
@@ -149,7 +147,7 @@ if (!function_exists('gallery_youtube_id')) {
       <form method="post" action="<?= e(url('/gallery')) ?>" enctype="multipart/form-data" class="stack">
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="add">
-        <label>Title <input type="text" name="title" required placeholder="e.g. Wednesday Randori — Uchi-mata entry" class="input-text"></label>
+        <label>Title <input type="text" name="title" required placeholder="e.g. Wednesday Kyorugi — Back kick timing" class="input-text"></label>
         <label>Upload Photo or Video (JPG/PNG/WEBP/MP4)
           <input type="file" name="media_file" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime" class="input-text">
         </label>
@@ -161,7 +159,7 @@ if (!function_exists('gallery_youtube_id')) {
         </label>
         <label>Visibility / Sharing
           <select name="visibility" class="select-box">
-            <option value="sensei">Shared with Senseis</option>
+            <option value="sensei"><?= e(t('gallery.share_instructors')) ?></option>
             <option value="club">Shared with Club Members</option>
             <option value="private">Private (Only Me)</option>
           </select>

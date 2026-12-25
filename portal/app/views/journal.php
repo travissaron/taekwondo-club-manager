@@ -11,19 +11,17 @@ $moodOptions = ['Focused', 'Energized', 'Challenged', 'Frustrated', 'Breakthroug
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Reflective Journal
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Reflective Journal
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Reflective Journal
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Personal Judo Reflection &amp; Mindset · 内省日誌</div>
+  <div class="eyebrow"><?= e(t('journal.eyebrow')) ?></div>
   <h1>Reflective Journal — <?= e($targetUser['name']) ?></h1>
-  <p class="lede">
-    Record personal reflections after training, competitions, or kata practice. Entries can remain private or be shared with your Sensei for coaching feedback.
-  </p>
+  <p class="lede"><?= e(t('journal.lede')) ?></p>
 </div>
 
 <div class="two-col">
@@ -44,7 +42,7 @@ $moodOptions = ['Focused', 'Energized', 'Challenged', 'Frustrated', 'Breakthroug
                   <?php if (!empty($en['mood'])): ?>
                     · <span class="badge" style="font-size:11px;"><?= e($en['mood']) ?></span>
                   <?php endif; ?>
-                  · <?= !empty($en['shared_with_sensei']) ? '<span class="badge sensei-badge" style="font-size:11px;">Shared with Sensei</span>' : '<span class="badge" style="font-size:11px;">Private</span>' ?>
+                  · <?= !empty($en['shared_with_sensei']) ? '<span class="badge sensei-badge" style="font-size:11px;">Shared with ' . e(term('instructor')) . '</span>' : '<span class="badge" style="font-size:11px;">Private</span>' ?>
                 </div>
               </div>
               <?php if (!$isOther): ?>
@@ -82,7 +80,7 @@ $moodOptions = ['Focused', 'Energized', 'Challenged', 'Frustrated', 'Breakthroug
                 <label>Reflection <textarea name="content" rows="3" required><?= e($en['content']) ?></textarea></label>
                 <label style="flex-direction:row; align-items:center; gap:6px; font-weight:500; cursor:pointer;">
                   <input type="checkbox" name="shared_with_sensei" value="1" <?= !empty($en['shared_with_sensei']) ? 'checked' : '' ?>>
-                  Share with Sensei
+                  Share with <?= e(term('instructor')) ?>
                 </label>
                 <div style="display:flex; gap:8px;">
                   <button type="submit" class="btn-sm primary">Save Changes</button>
@@ -120,7 +118,7 @@ $moodOptions = ['Focused', 'Energized', 'Challenged', 'Frustrated', 'Breakthroug
         <label>Reflection <textarea name="content" rows="5" required placeholder="What went well? What felt awkward? What will you focus on next session?"></textarea></label>
         <label style="flex-direction:row; align-items:center; gap:6px; font-weight:500; cursor:pointer;">
           <input type="checkbox" name="shared_with_sensei" value="1" checked>
-          Share this entry with my Sensei
+          <?= e(t('journal.share_label')) ?>
         </label>
         <button type="submit" class="btn primary">+ Save Journal Entry</button>
       </form>

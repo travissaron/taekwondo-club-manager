@@ -7,8 +7,8 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp;
-  <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp;
+  <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
   Club &amp; Whitelabel Settings
 </div>
 
@@ -16,13 +16,13 @@
   <div class="eyebrow">Administrator Configuration · 設定 · v<?= e(APP_VERSION) ?></div>
   <h1>Club Settings, Branding &amp; Updates</h1>
   <p class="lede">
-    Customise your club name, Japanese kanji mark, seals (Kaku-in &amp; default Sensei Hanko), landing page copy,
+    Customise your club name, Club mark / monogram, seals (Kaku-in &amp; default Sensei Hanko), landing page copy,
     certificate prefixes, and manage database backups and software updates.
   </p>
 </div>
 
 <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-  <a href="<?= e(url('/admin')) ?>" class="btn">&larr; Back to Sensei Portal</a>
+  <a href="<?= e(url('/admin')) ?>" class="btn">&larr; Back to <?= e(term('nav_instructor_portal')) ?></a>
   <a href="<?= e(url('/')) ?>" class="btn">View Dashboard</a>
   <a href="<?= e(url('/certificate')) ?>" class="btn">Preview Certificate Slip</a>
 </div>
@@ -37,15 +37,15 @@
     <div class="cert-field-row">
       <label>
         Club / Dojo Full Name
-        <input type="text" name="club_name" value="<?= e($settings['club_name']) ?>" required class="input-text" placeholder="e.g. Kodokan City Judo Club">
+        <input type="text" name="club_name" value="<?= e($settings['club_name']) ?>" required class="input-text" placeholder="e.g. Apex Martial Arts">
       </label>
       <label>
-        Kanji / Japanese Mark
-        <input type="text" name="club_kanji" value="<?= e($settings['club_kanji']) ?>" class="input-text" placeholder="e.g. 柔道場">
+        Club Mark / Monogram
+        <input type="text" name="club_kanji" value="<?= e($settings['club_kanji']) ?>" class="input-text" placeholder="e.g. BJJ">
       </label>
       <label>
         Header Badge / Motto Tagline
-        <input type="text" name="club_badge" value="<?= e($settings['club_badge']) ?>" class="input-text" placeholder="e.g. Kodokan Judo · 講道館柔道">
+        <input type="text" name="club_badge" value="<?= e($settings['club_badge']) ?>" class="input-text" placeholder="e.g. Brazilian Jiu-Jitsu · Gi &amp; No-Gi">
       </label>
     </div>
 
@@ -94,7 +94,7 @@
 
     <div class="two-col">
       <div class="panel" style="margin-bottom:0; background:var(--surface);">
-        <h3 style="margin-top:0;">Dojo Kaku-in Seal (角印)</h3>
+        <h3 style="margin-top:0;"><?= e(term('venue')) ?> Seal</h3>
         <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
           <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" alt="Dojo Kaku-in Preview" width="68" height="68" class="hanko-seal-stamp" style="background:#fff; padding:4px; border-radius:8px; border:1px solid var(--border);">
           <div class="small muted">
@@ -115,7 +115,7 @@
       </div>
 
       <div class="panel" style="margin-bottom:0; background:var(--surface);">
-        <h3 style="margin-top:0;">Default Sensei / Examiner Seal (認印)</h3>
+        <h3 style="margin-top:0;">Default <?= e(term('instructor')) ?> / Examiner Seal</h3>
         <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px;">
           <img src="<?= e(club_image('sensei_hanko')) ?>?v=<?= APP_VERSION ?>" alt="Default Sensei Seal Preview" width="68" height="68" class="hanko-seal-stamp" style="background:#fff; padding:4px; border-radius:8px; border:1px solid var(--border);">
           <div class="small muted">
@@ -207,15 +207,83 @@
       <input type="text" name="footer_note" value="<?= e($settings['footer_note']) ?>" class="input-text">
     </label>
 
+  </div>
+
+  <!-- 4. Terminology, Menu Labels & Language -->
+  <div class="panel">
+    <h2 style="margin-top:0;">4. Terminology, Menu Labels &amp; Language</h2>
+    <p class="small muted">Customise venue, instructor, floor, and menu labels to match your club or federation, or select a language pack.</p>
+
+    <div class="cert-field-row">
+      <label>
+        Language / Locale
+        <select name="portal_locale" class="select-box">
+          <?php foreach (portal_supported_locales() as $locCode => $locLabel): ?>
+            <option value="<?= e($locCode) ?>" <?= (($settings['portal_locale'] ?? 'en') === $locCode) ? 'selected' : '' ?>><?= e($locLabel) ?> (<?= e($locCode) ?>)</option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label>
+        Venue Term (e.g. Academy, Gym, Dojo, Dojang, Club)
+        <input type="text" name="term_venue" value="<?= e($settings['term_venue'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Training Surface (e.g. mats, tatami, dojang floor)
+        <input type="text" name="term_floor" value="<?= e($settings['term_floor'] ?? '') ?>" class="input-text">
+      </label>
+    </div>
+
+    <div class="cert-field-row">
+      <label>
+        Instructor Title (Singular: e.g. Coach, Sensei, Sabumnim)
+        <input type="text" name="term_instructor" value="<?= e($settings['term_instructor'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Instructor Title (Plural: e.g. Coaches, Senseis, Sabumnim)
+        <input type="text" name="term_instructors" value="<?= e($settings['term_instructors'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Member Term (Singular: e.g. Grappler, Judoka, Student, Fighter)
+        <input type="text" name="term_member" value="<?= e($settings['term_member'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Member Term (Plural)
+        <input type="text" name="term_members" value="<?= e($settings['term_members'] ?? '') ?>" class="input-text">
+      </label>
+    </div>
+
+    <div class="cert-field-row">
+      <label>
+        Menu: Curriculum / Syllabus
+        <input type="text" name="nav_curriculum" value="<?= e($settings['nav_curriculum'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Club Dropdown (supports {venue})
+        <input type="text" name="nav_club_menu" value="<?= e($settings['nav_club_menu'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Store (supports {venue})
+        <input type="text" name="nav_store" value="<?= e($settings['nav_store'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Kiosk (supports {venue})
+        <input type="text" name="nav_kiosk" value="<?= e($settings['nav_kiosk'] ?? '') ?>" class="input-text">
+      </label>
+      <label>
+        Menu: Instructor Portal (supports {instructor})
+        <input type="text" name="nav_instructor_portal" value="<?= e($settings['nav_instructor_portal'] ?? '') ?>" class="input-text">
+      </label>
+    </div>
+
     <div style="margin-top:16px;">
       <button type="submit" class="btn primary" style="padding:11px 22px; font-size:15px;">💾 Save Club Settings</button>
     </div>
   </div>
 </form>
 
-<!-- 4. Backups & Software Updates -->
+<!-- 5. Backups & Software Updates -->
 <div class="panel">
-  <h2 style="margin-top:0;">4. System Status, Backups &amp; Updates</h2>
+  <h2 style="margin-top:0;">5. System Status, Backups &amp; Updates</h2>
   <div class="cert-field-row">
     <div class="cert-field">
       <label>Installed Version</label>

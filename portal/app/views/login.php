@@ -5,11 +5,11 @@
   <div class="auth-card">
     <div class="auth-header">
       <div class="auth-seal">
-        <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" width="60" height="60" class="hanko-seal-stamp" alt="Dojo Kaku-in Seal">
+        <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" width="60" height="60" class="hanko-seal-stamp" alt="<?= e(term('venue')) ?> Seal">
       </div>
-      <div class="eyebrow">Dojo Portal · 柔道</div>
+      <div class="eyebrow"><?= e(t('login.eyebrow')) ?></div>
       <h1>Sign In</h1>
-      <p class="lede">Access your personal Judo syllabus and track your technique completions.</p>
+      <p class="lede"><?= e(t('login.lede')) ?></p>
     </div>
 
     <?php if ($error): ?>
@@ -26,7 +26,7 @@
         Password
         <input type="password" name="password" required autocomplete="current-password">
       </label>
-      <button class="btn primary" type="submit">Sign In to Tatami &rarr;</button>
+      <button class="btn primary" type="submit"><?= e(t('login.submit')) ?> &rarr;</button>
     </form>
   </div>
 </div>

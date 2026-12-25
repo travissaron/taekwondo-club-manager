@@ -94,7 +94,7 @@ $nextSlug = ($currentIndex < count($allGrades) - 1) ? $allGrades[$currentIndex +
                 <?php elseif ($isSensei): ?>
                   <span class="badge sensei-badge">
                     <img src="<?= e(club_image('sensei_hanko')) ?>?v=<?= APP_VERSION ?>" width="16" height="16" alt="Sensei Mitome-in">
-                    Sensei Verified <?= e(fmt_dt($prog['completed_at'], 'j M Y')) ?>
+                    <?= e(term('instructor')) ?> Verified <?= e(fmt_dt($prog['completed_at'], 'j M Y')) ?>
                   </span>
                 <?php else: ?>
                   <span class="badge self-badge">Self-checked <?= e(fmt_dt($prog['completed_at'], 'j M Y')) ?></span>

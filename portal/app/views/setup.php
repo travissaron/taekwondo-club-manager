@@ -7,7 +7,7 @@
       <div class="auth-seal">
         <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" width="60" height="60" class="hanko-seal-stamp" alt="Dojo Kaku-in Seal">
       </div>
-      <div class="eyebrow">Initial Dojo Setup · 設立</div>
+      <div class="eyebrow">Initial <?= e(term('venue')) ?> Setup</div>
       <h1>Create Sensei Account</h1>
       <p class="lede">No accounts exist in the database yet. Set up the first administrator (Head Sensei) account.</p>
     </div>

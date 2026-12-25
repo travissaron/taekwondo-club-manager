@@ -57,7 +57,7 @@ $bday = user_birthday_status($user);
       <?= user_avatar_html($user, 64) ?>
       <div>
         <div class="eyebrow" style="margin-bottom:4px;"><?= e(club_setting('hero_eyebrow')) ?></div>
-        <h1 style="margin:0;">Welcome back to the tatami, <?= e($firstName) ?>.</h1>
+        <h1 style="margin:0;"><?= e(t('home.welcome', ['name' => $firstName])) ?></h1>
       </div>
     </div>
     <p class="lede">
@@ -126,7 +126,7 @@ $bday = user_birthday_status($user);
 
     <div class="hero-actions">
       <a href="<?= e(url('/grade/' . $gradeCtx['next_slug'])) ?>" class="btn primary">Continue <?= e($nextGrade['name']) ?> &rarr;</a>
-      <a href="<?= e(url('/kiosk')) ?>" class="btn">🥋 Dojo Sign-In Kiosk</a>
+      <a href="<?= e(url('/kiosk')) ?>" class="btn">🥋 <?= e(t('home.kiosk_btn')) ?></a>
       <a href="<?= e(url('/fights')) ?>" class="btn">Fight Record</a>
       <a href="<?= e(url('/training')) ?>" class="btn">Training Log</a>
       <a href="<?= e(url('/certificate')) ?>" class="btn">Grading Slip</a>

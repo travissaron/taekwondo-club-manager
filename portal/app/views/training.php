@@ -15,14 +15,14 @@
 $isOther = ((int)$targetUser['id'] !== (int)$user['id']);
 $qSuffix = $isOther ? '?user_id=' . (int)$targetUser['id'] : '';
 $activityTypes = [
-    'Dojo Mat Session',
-    'Randori / Shiai',
-    'Kata Practice',
+    'Dojang Class',
+    'Kyorugi / Sparring',
+    'Poomsae Practice',
     'Weights / Strength & Conditioning',
-    'Power & Explosive Conditioning',
+    'Plyometrics &amp; Kicking Power',
     'Running / Cardio / Roadwork',
     'Mobility / Stretching / Recovery',
-    'Cross-Training (BJJ / Wrestling / MMA)',
+    'Breaking / Padwork Session',
     'Grading Seminar / Coaching Clinic',
 ];
 
@@ -41,15 +41,15 @@ $strengthTemplates = $strengthTemplates ?? [];
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Training &amp; Performance Log
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Training, Strength &amp; Performance Log
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Training, Strength &amp; Performance Log
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Keiko, Strength Load &amp; Performance Characteristics · 稽古・体力測定</div>
+  <div class="eyebrow">Dojang Training, Strength Load &amp; Performance Characteristics</div>
   <h1>Training &amp; Performance Log — <?= e($targetUser['name']) ?></h1>
   <p class="lede">
     Track dojo mat hours, body weight trends, strength session loads (sets &times; reps &times; kg &amp; tonnage),
@@ -518,7 +518,7 @@ $strengthTemplates = $strengthTemplates ?? [];
                       <label>Duration (mins) <input type="number" name="duration_mins" value="<?= (int)$l['duration_mins'] ?>" min="1" class="input-text"></label>
                       <label>Intensity
                         <select name="intensity" class="select-box">
-                          <?php foreach (['Light / Technical', 'Moderate', 'High / Hard Randori', 'Maximal / Competition'] as $intOpt): ?>
+                          <?php foreach (['Light / Technical', 'Moderate', 'High / Hard Kyorugi', 'Maximal / Competition'] as $intOpt): ?>
                             <option value="<?= e($intOpt) ?>" <?= (($l['intensity'] ?? '') === $intOpt) ? 'selected' : '' ?>><?= e($intOpt) ?></option>
                           <?php endforeach; ?>
                         </select>
@@ -572,12 +572,12 @@ $strengthTemplates = $strengthTemplates ?? [];
 
         <label>
           Session Title / Focus
-          <input type="text" name="title" id="train-title" required placeholder="e.g. Lower Body Power &amp; Gripping, or Evening Randori" class="input-text">
+          <input type="text" name="title" id="train-title" required placeholder="e.g. Kicking Speed &amp; Plyometrics, or Evening Kyorugi" class="input-text">
         </label>
 
         <label>
           Location (Dojo / Club / Gym / Venue)
-          <input type="text" name="location" list="training-locations" placeholder="e.g. <?= e(club_setting('club_location', 'Main Dojo')) ?>, Strength Gym" class="input-text">
+          <input type="text" name="location" list="training-locations" placeholder="e.g. <?= e(club_setting('club_location', term('venue'))) ?>, Strength Gym" class="input-text">
           <datalist id="training-locations">
             <option value="<?= e(club_setting('club_location', club_setting('club_name'))) ?>"></option>
             <option value="State / National Training Centre"></option>
@@ -596,7 +596,7 @@ $strengthTemplates = $strengthTemplates ?? [];
             <select name="intensity" class="select-box">
               <option value="Light / Technical">Light / Technical</option>
               <option value="Moderate" selected>Moderate</option>
-              <option value="High / Hard Randori">High / Hard Randori</option>
+              <option value="High / Hard Kyorugi">High / Hard Kyorugi</option>
               <option value="Maximal / Competition">Maximal / Competition</option>
             </select>
           </label>
@@ -657,7 +657,7 @@ $strengthTemplates = $strengthTemplates ?? [];
 
         <label>
           Notes (Optional)
-          <textarea name="notes" rows="2" placeholder="e.g. Bar speed felt crisp; 5x3min randori rounds with left grip focus."></textarea>
+          <textarea name="notes" rows="2" placeholder="e.g. Crisp turning kick chamber; 5x2min kyorugi rounds with footwork focus."></textarea>
         </label>
 
         <button type="submit" class="btn primary">+ Log Session</button>

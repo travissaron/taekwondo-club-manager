@@ -13,11 +13,11 @@ foreach ($classes as $c) {
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Dojo Calendar
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Dojo Calendar
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Weekly Training Schedule &amp; Events · 道場予定</div>
+  <div class="eyebrow">Weekly Training Schedule &amp; Events</div>
   <h1>Training &amp; Events Calendar</h1>
   <p class="lede">
     Recurring weekly dojo class times alongside upcoming tournaments, gradings, and seminars.

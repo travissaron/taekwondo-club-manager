@@ -33,7 +33,7 @@ foreach ($gokyo as $gKey => $group) {
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Gokyo-no-Waza (40 Throws)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Gokyo-no-Waza (40 Throws)
 </div>
 
 <div class="mod-head">

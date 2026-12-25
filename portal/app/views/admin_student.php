@@ -32,11 +32,11 @@ $studentPeakRel = $perfSummary['peak_relative_strength'] ?? null;
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp; Evaluate: <?= e($student['name']) ?>
+  <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp; Evaluate: <?= e($student['name']) ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Member Assessment &amp; Grading Record · 審査</div>
+  <div class="eyebrow">Member Assessment &amp; Grading Record</div>
   <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
     <div style="display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap;">
       <?= user_avatar_html($student, 74) ?>
@@ -310,7 +310,7 @@ $studentPeakRel = $perfSummary['peak_relative_strength'] ?? null;
             <?= csrf_field() ?>
             <input type="hidden" name="grade_slug" value="<?= e($slug) ?>">
             <input type="text" name="notes" placeholder="Optional grade-wide note..." style="padding:5px 8px; font-size:12.5px; width:175px;">
-            <button type="submit" class="btn-sm primary" title="Mark every requirement in <?= e($g['name']) ?> as Sensei Verified">✓ Sensei Verify All (<?= (int)$gStats['total'] ?>)</button>
+            <button type="submit" class="btn-sm primary" title="Mark every requirement in <?= e($g['name']) ?> as <?= e(term('instructor')) ?> Verified">✓ <?= e(term('instructor')) ?> Verify All (<?= (int)$gStats['total'] ?>)</button>
           </form>
         </div>
       </div>
@@ -346,7 +346,7 @@ $studentPeakRel = $perfSummary['peak_relative_strength'] ?? null;
                   <?php if ($isFailed): ?>
                     <span class="badge" style="background:var(--err); color:#fff;">Failed / Needs Work</span>
                   <?php elseif ($isSensei): ?>
-                    <span class="badge sensei-badge">Sensei Verified</span>
+                    <span class="badge sensei-badge"><?= e(term('instructor')) ?> Verified</span>
                   <?php else: ?>
                     <span class="badge self-badge">Member Self-Checked</span>
                   <?php endif; ?>
@@ -366,7 +366,7 @@ $studentPeakRel = $perfSummary['peak_relative_strength'] ?? null;
                   <?= csrf_field() ?>
                   <input type="hidden" name="item_key" value="<?= e($itemKey) ?>">
                   <select name="status" style="padding:4px 8px; font-size:12.5px;">
-                    <option value="passed" <?= $isDone ? 'selected' : '' ?>>Pass (Sensei Verified)</option>
+                    <option value="passed" <?= $isDone ? 'selected' : '' ?>>Pass (<?= e(term('instructor')) ?> Verified)</option>
                     <option value="failed" <?= $isFailed ? 'selected' : '' ?>>Fail / Needs Work</option>
                     <option value="clear">Clear Status</option>
                   </select>
@@ -404,18 +404,18 @@ $studentPeakRel = $perfSummary['peak_relative_strength'] ?? null;
           Primary Account Type:
           <select name="role" class="select-box" <?= !user_is_admin($user) ? 'disabled' : '' ?>>
             <option value="member" <?= ($student['role'] === 'member') ? 'selected' : '' ?>>Member (Judoka / Student)</option>
-            <option value="sensei" <?= ($student['role'] === 'sensei') ? 'selected' : '' ?>>Sensei (Coach / Trainer / Assessor)</option>
+            <option value="sensei" <?= ($student['role'] === 'sensei') ? 'selected' : '' ?>><?= e(term('instructor')) ?> (Coach / Trainer / Assessor)</option>
             <option value="admin" <?= ($student['role'] === 'admin') ? 'selected' : '' ?>>Admin (Full System Access)</option>
           </select>
         </label>
 
         <label style="flex-direction:row; align-items:center; gap:8px; font-weight:500;">
           <input type="checkbox" name="is_sensei" value="1" <?= !empty($student['is_sensei']) || $student['role'] === 'sensei' ? 'checked' : '' ?>>
-          <span>Enable <strong>Sensei / Instructor Profile</strong></span>
+          <span>Enable <strong><?= e(term('instructor')) ?> / Instructor Profile</strong></span>
         </label>
 
         <label>
-          Sensei / Instructor Sub-Type:
+          <?= e(term('instructor')) ?> / Instructor Sub-Type:
           <select name="sensei_type" class="select-box">
             <option value="">— N/A (Standard Member) —</option>
             <option value="coach" <?= (($student['sensei_type'] ?? '') === 'coach') ? 'selected' : '' ?>>Coach (Technical / Shiai Coach)</option>
@@ -549,8 +549,8 @@ $studentPeakRel = $perfSummary['peak_relative_strength'] ?? null;
         </div>
 
         <label>
-          Previous Sensei(s):
-          <input type="text" name="previous_senseis" value="<?= e($student['previous_senseis'] ?? '') ?>" placeholder="e.g. Sensei John Smith (Previous Dojo)" class="input-text">
+          Previous <?= e(term('instructor')) ?>(s):
+          <input type="text" name="previous_senseis" value="<?= e($student['previous_senseis'] ?? '') ?>" placeholder="e.g. Coach John Smith (Previous Gym)" class="input-text">
         </label>
 
         <label>

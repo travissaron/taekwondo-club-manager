@@ -3,11 +3,11 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Documents Library
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Documents Library
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Reference Library · 資料</div>
+  <div class="eyebrow">Reference Library</div>
   <h1>Syllabus &amp; Governance Documents</h1>
   <p class="lede">
     Official grading requirements, technique taxonomies, referee exam guides, and club code of conduct.
@@ -49,7 +49,7 @@
 
 <?php if (!empty($officiating)): ?>
 <div class="panel" style="margin-top:32px;">
-  <div class="eyebrow" style="margin-bottom:4px;">External Governing Bodies · 審判・指導者資格</div>
+  <div class="eyebrow" style="margin-bottom:4px;">External Governing Bodies</div>
   <h2>Refereeing &amp; Coaching Official Links</h2>
   <p class="intro small">Direct links to International Judo Federation (IJF) regulations and Judo Australia (JA) officiating &amp; coaching portals.</p>
 

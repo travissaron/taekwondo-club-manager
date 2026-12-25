@@ -6,11 +6,11 @@ $kyushoData = $atemiWaza['kyusho'] ?? [];
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Additional Waza (連絡技 · 返し技 · 移行 · 当て身技 · 活法)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Additional Waza (連絡技 · 返し技 · 移行 · 当て身技 · 活法)
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Tactical Combinations, Counters, Transitions, Striking &amp; Resuscitation · 連絡技・返し技・移行・当て身技・活法</div>
+  <div class="eyebrow">Tactical Combinations, Counters, Transitions, Striking &amp; Resuscitation</div>
   <h1>Additional Waza — Renraku, Kaeshi, Transitions, Atemi-Waza &amp; Kappō</h1>
   <p class="lede">
     Action-reaction combinations (<strong>Renraku-Waza · 連絡技</strong>) into and out of each Gokyo throw,

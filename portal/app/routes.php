@@ -326,7 +326,7 @@ if ($path === '/login') {
             if (str_starts_with($dest, '/admin') && (!$loggedUser || !user_is_sensei($loggedUser))) {
                 $dest = '/';
             }
-            flash('ok', 'Welcome back to the tatami!');
+            flash('ok', 'Welcome back to the ' . term('floor') . '!');
             redirect($dest);
         }
     }
@@ -1643,6 +1643,7 @@ if ($path === '/admin/settings') {
                 'cert_prefix', 'accent_color', 'kakuin_label', 'hero_eyebrow',
                 'hero_headline', 'hero_lede', 'exam_card_title', 'exam_card_body',
                 'footer_note', 'contact_email',
+                'portal_locale', 'term_venue', 'term_instructor', 'term_instructors', 'term_floor', 'term_member', 'term_members', 'nav_curriculum', 'nav_club_menu', 'nav_store', 'nav_kiosk', 'nav_instructor_portal',
             ];
             foreach ($textKeys as $k) {
                 if (isset($_POST[$k])) {

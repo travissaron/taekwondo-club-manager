@@ -14,7 +14,7 @@ $searched = ($code !== null && $code !== '');
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Public Governing Body Registry · 証明書確認</div>
+  <div class="eyebrow">Public Governing Body Registry</div>
   <h1>Verify a Grading Certificate or Rank Slip</h1>
   <p class="lede">
     Enter or scan an official <?= e(club_setting('club_name')) ?> certificate reference code (e.g. <code><?= e(club_cert_prefix()) ?>-5TH-...</code> or <code><?= e(club_cert_prefix()) ?>-ADV-...</code>)
@@ -90,7 +90,7 @@ $searched = ($code !== null && $code !== '');
           </div>
           <div class="cert-field">
             <label>Certifying Examiner</label>
-            <div class="val bold"><?= e($record['examiner_name'] ?? $record['sensei_name'] ?? 'Head Sensei') ?></div>
+            <div class="val bold"><?= e($record['examiner_name'] ?? $record['sensei_name'] ?? 'Head ' . term('instructor')) ?></div>
             <?php if (!empty($record['sensei_credentials'])): ?>
               <div class="small muted"><?= e($record['sensei_credentials']) ?></div>
             <?php endif; ?>

@@ -12,11 +12,11 @@ if (is_dir($videoDir)) {
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Video Vault
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Video Vault
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Technical Video Vault · 動画</div>
+  <div class="eyebrow">Technical Video Vault</div>
   <h1>Video Demonstrations &amp; Analysis</h1>
   <p class="lede">
     Place local MP4/WebM Poomsae or Kyorugi clips in <code>portal/videos/</code> for byte-range streaming, or embed your dojang's YouTube references below.

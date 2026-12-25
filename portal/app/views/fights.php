@@ -57,8 +57,8 @@ $ctxLevel = $lastFightCtx['event_level'] ?? 'Club';
 $ctxComp = $lastFightCtx['competition'] ?? '';
 $ctxDiv = $lastFightCtx['division'] ?? '';
 $ctxWeight = isset($lastFightCtx['weight_kg']) && $lastFightCtx['weight_kg'] !== null ? (string)$lastFightCtx['weight_kg'] : '';
-$ctxRuleset = $lastFightCtx['ruleset'] ?? 'IJF';
-$ctxRulesetVer = $lastFightCtx['ruleset_version'] ?? '2025-01 (2025–2028 Cycle · Yuko restored)';
+$ctxRuleset = $lastFightCtx['ruleset'] ?? 'WT';
+$ctxRulesetVer = $lastFightCtx['ruleset_version'] ?? 'WT 2022+ (Best of 3 System)';
 $ctxUserRank = !empty($lastFightCtx['user_rank']) ? $lastFightCtx['user_rank'] : $defaultUserRank;
 $byLevel = $fightStats['by_level'] ?? [];
 $byDivision = $fightStats['by_division'] ?? [];
@@ -72,15 +72,15 @@ $levelOrderDisplay = [
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Fight Record
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Fight Record &amp; Shiai Log
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Sparring &amp; Kyorugi Log
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Shiai &amp; Tournament History · 試合記録</div>
+  <div class="eyebrow">Sparring &amp; Tournament History</div>
   <h1>Fight Record — <?= e($targetUser['name']) ?></h1>
   <p class="lede">
     Comprehensive log of competition bouts, divisions, match times, opponent clubs &amp; ranks, winning techniques,
@@ -631,14 +631,14 @@ $levelOrderDisplay = [
         </div>
 
         <label>
-          Winning Technique (Kimarite · 決まり技)
-          <input type="text" name="winning_technique" list="judo-techniques-list" placeholder="e.g. Uchi Mata, Seoi Nage, Kesa Gatame, Okuri Eri Jime" class="input-text">
+          Winning Technique / Scoring Kick
+          <input type="text" name="winning_technique" list="judo-techniques-list" placeholder="e.g. Dollyo Chagi (Turning Kick), Dwit Chagi (Back Kick)" class="input-text">
           <datalist id="judo-techniques-list">
             <?php foreach ($techniqueNames as $tn): ?>
               <option value="<?= e($tn) ?>"></option>
             <?php endforeach; ?>
           </datalist>
-          <small class="muted">Type to search all Gokyo, Shimmeisho, and Katame-waza techniques, or enter any custom technique.</small>
+          <small class="muted">Type to search curriculum techniques, or enter any custom technique.</small>
         </label>
 
         <div id="fight-repeat-warning" style="display:none; padding:10px 12px; border-radius:8px; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; font-size:12.5px; line-height:1.45;">

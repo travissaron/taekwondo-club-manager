@@ -161,6 +161,7 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:
 
 // ---- Include Core Components -----------------------------------------------
 require APP_ROOT . '/app/db.php';
+require APP_ROOT . '/app/i18n.php';
 require APP_ROOT . '/app/dolibarr.php';
 require APP_ROOT . '/app/syllabus.php';
 require APP_ROOT . '/app/curriculum_extra.php';

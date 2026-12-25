@@ -18,7 +18,7 @@ $points = $fields['points'] ?? '0';
 $dojo = $fields['dojo'] ?? club_setting('club_name', 'Your Judo Club');
 $curGrade = $gradeCtx['current_grade'];
 
-$examinerName = $examiner['name'] ?? 'Head Sensei';
+$examinerName = $examiner['name'] ?? 'Head ' . term('instructor');
 $examinerCreds = !empty($examiner['rank_credentials']) ? $examiner['rank_credentials'] : 'Senior Grading Examiner';
 $examinerHanko = !empty($examiner['hanko_path']) ? asset($examiner['hanko_path']) : club_image('sensei_hanko');
 $examinerSig = !empty($examiner['signature_path']) ? asset($examiner['signature_path']) : null;
@@ -33,10 +33,10 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
 
 <div class="crumbs no-print">
   <?php if ($isSenseiViewingOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $target['id'])) ?>"><?= e($target['name']) ?></a> &nbsp;/&nbsp; Official Grading Slip
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Grading Assessment Slip
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Grading Assessment Slip
   <?php endif; ?>
 </div>
 
@@ -178,11 +178,11 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
           <?php else: ?>
             <div class="sig-line"></div>
           <?php endif; ?>
-          <div class="sig-label"><?= e($examinerName) ?> — Sensei / Examiner Signature</div>
+          <div class="sig-label"><?= e($examinerName) ?> — <?= e(term('instructor')) ?> / Examiner Signature</div>
           <div class="sig-title"><?= e($examinerCreds) ?></div>
           <div class="sensei-hanko-wrap" style="margin-top: 10px;">
             <img src="<?= e($examinerHanko) ?>?v=<?= APP_VERSION ?>" alt="Sensei Personal Seal (Hakubun Mitome-in)" width="60" height="60" class="hanko-seal-stamp">
-            <div class="hanko-label">Sensei Mitome-in (認印)</div>
+            <div class="hanko-label"><?= e(term('instructor')) ?> Seal</div>
           </div>
         </div>
 

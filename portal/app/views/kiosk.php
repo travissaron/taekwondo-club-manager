@@ -30,7 +30,7 @@ $sessionOptions = [
 
 <div class="mod-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
   <div>
-    <div class="eyebrow">Dojo Entrance Tablet Kiosk · 道場受付 (<?= e(date('l, j F Y')) ?>)</div>
+    <div class="eyebrow"><?= e(term('venue')) ?> Entrance Tablet Kiosk · 道場受付 (<?= e(date('l, j F Y')) ?>)</div>
     <h1 style="margin-bottom:6px;">Judoka Self Sign-In</h1>
     <p class="lede" style="margin-bottom:0;">
       Welcome to the dojo! Select your class below and tap your name to sign onto the mat. Your attendance is automatically credited to your Training Log.
@@ -91,7 +91,7 @@ $sessionOptions = [
 
   <?php if (!empty($pendingFeedback)): ?>
     <div class="panel highlight-panel" style="border:2px solid var(--accent); margin-bottom:24px;">
-      <div class="eyebrow" style="margin-bottom:4px;">Quick Check-In Question · 稽古の振り返り</div>
+      <div class="eyebrow" style="margin-bottom:4px;">Quick Check-In Question</div>
       <h2 style="margin-top:0;">Welcome, <?= e($pendingFeedback['name']) ?>! How was your last session?</h2>
       <form method="post" action="<?= e(url('/kiosk')) ?>" class="stack">
         <?= csrf_field() ?>
@@ -233,7 +233,7 @@ $sessionOptions = [
         <form method="post" action="<?= e(url('/kiosk')) ?>" class="stack" style="gap:8px;">
           <?= csrf_field() ?>
           <input type="hidden" name="action" value="exit_kiosk">
-          <input type="password" name="exit_pin" required placeholder="Global or Sensei PIN" class="input-text">
+          <input type="password" name="exit_pin" required placeholder="Global or <?= e(term('instructor')) ?> PIN" class="input-text">
           <button type="submit" class="btn-sm primary">🔓 Unlock / Exit Kiosk</button>
         </form>
       </div>

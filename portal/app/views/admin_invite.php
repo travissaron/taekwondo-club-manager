@@ -3,11 +3,11 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp; Invite Member or Sensei
+  <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp; Invite Member or Sensei
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Dojo Administration · 招待</div>
+  <div class="eyebrow"><?= e(term('venue')) ?> Administration</div>
   <h1>Invite a Judoka, Sensei, Coach, or Trainer</h1>
   <p class="lede">Generate an invitation link to onboard a new member, sensei, coach, or specialist fitness trainer.</p>
 </div>
@@ -32,7 +32,7 @@
       <div class="cert-field-row" style="margin-bottom:0;">
         <label>
           Full Name
-          <input type="text" name="name" required placeholder="e.g. Kenji Tanaka" class="input-text">
+          <input type="text" name="name" required placeholder="e.g. Alex Rivera" class="input-text">
         </label>
         <label>
           Email Address
@@ -45,7 +45,7 @@
           User Profile Type
           <select name="role" id="invite-role" class="select-box">
             <option value="member">Member (Student / Judoka)</option>
-            <option value="sensei">Sensei (Coach / Trainer / Assessor)</option>
+            <option value="sensei"><?= e(term('instructor')) ?> (Coach / Trainer / Assessor)</option>
             <?php if (user_is_admin($user)): ?>
               <option value="admin">Admin (Full Administrator)</option>
             <?php endif; ?>

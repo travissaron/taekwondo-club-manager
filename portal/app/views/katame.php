@@ -3,11 +3,11 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Katame-Waza Library
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Katame-Waza Library
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Groundwork Curriculum · 固め技</div>
+  <div class="eyebrow">Groundwork Curriculum</div>
   <h1>Katame-Waza (Groundwork Library)</h1>
   <p class="lede">
     Comprehensive classification of Kodokan groundwork techniques: Hold Downs (Osaekomi-waza),

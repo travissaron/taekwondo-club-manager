@@ -58,13 +58,13 @@ function format_user_role_badge(array $u): string {
     $sType = !empty($u['sensei_type']) ? ucfirst($u['sensei_type']) : null;
 
     if ($role === 'admin' && $isSensei) {
-        return 'Admin & Sensei' . ($sType ? " ($sType)" : '');
+        return 'Admin & ' . term('instructor') . ($sType ? " ($sType)" : '');
     }
     if ($role === 'admin') {
         return 'Admin';
     }
     if ($isSensei) {
-        return 'Sensei' . ($sType ? " ($sType)" : '');
+        return term('instructor') . ($sType ? " ($sType)" : '');
     }
     return 'Member';
 }
@@ -86,7 +86,7 @@ function require_sensei(): array {
     $u = require_login();
     if (!user_is_sensei($u)) {
         http_response_code(403);
-        render('error', ['title' => 'Access Denied', 'message' => 'This section is reserved for Senseis, Coaches, Trainers, and Administrators.']);
+        render('error', ['title' => 'Access Denied', 'message' => 'This section is reserved for ' . term('instructors') . ', Coaches, Trainers, and Administrators.']);
         exit;
     }
     return $u;
@@ -122,7 +122,7 @@ function auth_login(string $email, string $password): ?string {
     }
 
     if ($u['status'] === 'disabled') {
-        return 'This account is currently disabled. Please contact your Sensei or Administrator.';
+        return 'This account is currently disabled. Please contact your ' . term('instructor') . ' or Administrator.';
     }
 
     // Success

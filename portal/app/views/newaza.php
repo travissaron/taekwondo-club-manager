@@ -3,11 +3,11 @@
 ?>
 
 <div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Ne-Waza (寝技)
+  <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Ne-Waza (寝技)
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Groundwork Transitions &amp; Control · 寝技</div>
+  <div class="eyebrow">Groundwork Transitions &amp; Control</div>
   <h1>Ne-Waza — Passing Guard, Guard &amp; Sweeps, Roll Overs &amp; Kinshi-Waza</h1>
   <p class="lede">
     Practical mat-work transitions complementing <a href="<?= e(url('/katame')) ?>">Katame-Waza (Pins, Strangles &amp; Armlocks)</a>:
