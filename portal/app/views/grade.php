@@ -117,14 +117,14 @@ $nextSlug = ($currentIndex < count($allGrades) - 1) ? $allGrades[$currentIndex +
   <!-- Right column: Guidance, Video Resources, and Sensei Endorsement -->
   <aside>
     <div class="panel">
-      <h2>Traditional Grading Protocol</h2>
+      <h2>Dojang Grading Protocol</h2>
       <p class="intro small">
-        In <?= e(club_setting('club_name')) ?>, when the grading panel instructs <em>"Now perform the required <?= e($grade['name']) ?>"</em>:
+        Grading standards in <?= e(club_setting('club_name')) ?> for <strong><?= e($grade['name']) ?></strong>:
       </p>
       <ul class="small muted" style="padding-left:18px;">
-        <li><strong>U13, Teens &amp; Seniors:</strong> Recite each throw in Japanese and perform it in canonical 1–8 order without waiting for the examiner to call individual names.</li>
-        <li><strong>Under-13 Kids:</strong> Assessors may call the throw name and assist with left/right orientation.</li>
-        <li><strong>Kuzushi, Tsukuri, Kake:</strong> Every technique must show clear balance-breaking, entry, and controlled execution.</li>
+        <li><strong>Commands &amp; Etiquette:</strong> Respond crisply to Korean commands (<em>Charyeot, Gyeongnye, Joonbi, Shijak, Baro, Geuman</em>) with proper dobok and belt.</li>
+        <li><strong>Kibon &amp; Poomsae:</strong> Execute stances (<em>Seogi</em>), blocks (<em>Makgi</em>), strikes, and kicks (<em>Chagi</em>) with clean balance and rhythm.</li>
+        <li><strong>Kyorugi &amp; Kyokpa:</strong> Wear full protective gear for sparring and demonstrate focused, accurate technique on board breaks.</li>
       </ul>
       <div class="callout">
         <strong>Sensei Verification &amp; Feedback</strong>: Self-checked items record your personal mat practice.
