@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# build-release.sh — Generates a clean Judo Club Manager (Whitelabel) release zip
-# excluding sensitive files, local databases, .env files, backups, and user uploads.
+# build-release.sh — Generates a clean Taekwondo Club Manager (Whitelabel) release zip
+# excluding sensitive files, local databases, .env files, dev seeders, backups, and user uploads.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,7 +13,7 @@ fi
 
 OUT_DIR="$ROOT_DIR/dist"
 mkdir -p "$OUT_DIR"
-OUT_ZIP="$OUT_DIR/judo-club-manager-v${VER}.zip"
+OUT_ZIP="$OUT_DIR/taekwondo-club-manager-v${VER}.zip"
 rm -f "$OUT_ZIP"
 
 echo "🔍 Checking PHP syntax..."
@@ -23,7 +23,7 @@ echo "📦 Building clean release archive: $OUT_ZIP"
 TMP_STAGE="$(mktemp -d)"
 trap 'rm -rf "$TMP_STAGE"' EXIT
 
-STAGE_SUB="$TMP_STAGE/judo-club-manager-v${VER}"
+STAGE_SUB="$TMP_STAGE/taekwondo-club-manager-v${VER}"
 mkdir -p "$STAGE_SUB"
 
 rsync -a \
@@ -38,6 +38,7 @@ rsync -a \
   --exclude='portal/videos/' \
   --exclude='portal/posters/' \
   --exclude='backups/' \
+  --exclude='seed-dev.php' \
   --exclude='*.bak.json' \
   --exclude='security/' \
   --exclude='audit/' \
@@ -47,5 +48,5 @@ rsync -a \
 mkdir -p "$STAGE_SUB/portal/data" "$STAGE_SUB/portal/assets/img/uploads"
 cp "$ROOT_DIR/portal/assets/img/uploads/.htaccess" "$STAGE_SUB/portal/assets/img/uploads/.htaccess" 2>/dev/null || true
 
-(cd "$TMP_STAGE" && zip -rq "$OUT_ZIP" "judo-club-manager-v${VER}")
-echo "✅ Release archive created: dist/judo-club-manager-v${VER}.zip"
+(cd "$TMP_STAGE" && zip -rq "$OUT_ZIP" "taekwondo-club-manager-v${VER}")
+echo "✅ Release archive created: dist/taekwondo-club-manager-v${VER}.zip"
