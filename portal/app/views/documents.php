@@ -16,8 +16,9 @@
 
 <div class="docs-grid">
   <?php foreach ($docs as $key => $d):
-    $hasPdf = !empty($d['pdf']);
-    $filePath = $hasPdf ? (APP_ROOT . '/docs/' . $d['pdf']) : '';
+    $pdfName = $d['pdf'] ?? $d['filename'] ?? '';
+    $hasPdf = $pdfName !== '';
+    $filePath = $hasPdf ? (APP_ROOT . '/docs/' . $pdfName) : '';
     $exists = $hasPdf && is_file($filePath);
     $extUrl = trim((string)($d['url'] ?? ''));
     $sizeStr = $exists ? round(filesize($filePath) / 1024) . ' KB' : ($extUrl !== '' ? 'External Resource' : 'Not synced yet');
@@ -28,7 +29,7 @@
       <span class="muted small"><?= e($sizeStr) ?></span>
     </div>
     <h3><?= e($d['title']) ?></h3>
-    <p><?= e($d['desc']) ?></p>
+    <p><?= e($d['desc'] ?? $d['description'] ?? '') ?></p>
     <div class="doc-actions">
       <?php if ($exists): ?>
         <a href="<?= e(url("/doc/download/$key")) ?>" target="_blank" rel="noopener" class="btn primary btn-sm">

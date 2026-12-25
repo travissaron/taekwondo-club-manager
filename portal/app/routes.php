@@ -1377,7 +1377,7 @@ if (preg_match('#^/video/stream/([a-zA-Z0-9_\-\.]+)$#', $path, $m)) {
 // Documents Library
 if ($path === '/documents') {
     $docs = documents();
-    $officiating = officiating_and_coaching_resources();
+    $officiating = [];
     render('documents', ['title' => 'Syllabus & Governance Documents', 'user' => $user, 'docs' => $docs, 'officiating' => $officiating]);
     exit;
 }
