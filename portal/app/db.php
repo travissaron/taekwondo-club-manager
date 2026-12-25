@@ -549,12 +549,12 @@ function db_migrate(): void {
     if ($prodCount === 0) {
         $now = now();
         $starterProds = [
-            ['Club Gi (White)', 'Gi / Uniform', 'one_off', null, 135.00, 'Heavyweight double-weave judogi with club crest.'],
-            ['Official Obi (Belt) — Kyu / Dan', 'Belts', 'one_off', null, 25.00, 'Standard competition-grade judo belt.'],
-            ['Club Embroidered Patch', 'Patches', 'one_off', null, 18.00, 'Sew-on club crest patch for gi or gear bag.'],
-            ['Kodokan & Club Study Guide', 'Books', 'one_off', null, 35.00, 'Printed syllabus & terminology handbook.'],
-            ['Monthly Dojo Training Membership', 'Membership', 'recurring', 'monthly', 110.00, 'Unlimited weekly mat sessions (billed monthly via Dolibarr/Stripe).'],
-            ['Term Mat Pass (10 Weeks)', 'Membership', 'recurring', 'quarterly', 280.00, 'Full school-term training pass.'],
+            ['Taekwondo Dobok (V-Neck)', 'Dobok / Uniform', 'one_off', null, 95.00, 'Lightweight ribbed poly-cotton Taekwondo dobok with club crest.'],
+            ['Official TKD Belt — Kup / Dan', 'Belts', 'one_off', null, 22.00, 'Grading-grade Taekwondo belt.'],
+            ['Kyorugi Sparring Gear Set', 'Protective Gear', 'one_off', null, 165.00, 'Shin guards, forearm guards, groin guard, and mouthguard.'],
+            ['Taegeuk Poomsae & Terminology Guide', 'Books', 'one_off', null, 35.00, 'Printed Kup/Dan syllabus & Korean terminology handbook.'],
+            ['Monthly Dojang Membership', 'Membership', 'recurring', 'monthly', 110.00, 'Unlimited weekly classes (billed monthly via Dolibarr/Stripe).'],
+            ['Term Dojang Pass (10 Weeks)', 'Membership', 'recurring', 'quarterly', 280.00, 'Full school-term training pass.'],
         ];
         $insP = $db->prepare("INSERT INTO store_products (name, category, billing_type, billing_interval, price_aud, description, active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)");
         foreach ($starterProds as $sp) {
@@ -760,24 +760,22 @@ function user_age_and_division(?string $dob): array {
         ];
     }
 
-    $isVet = ($compAge >= 30);
+    $isVet = ($compAge >= 35);
     $vetCode = null;
     if ($isVet) {
-        $bracket = min(11, (int)floor(($compAge - 30) / 5) + 1);
-        $low = 30 + ($bracket - 1) * 5;
-        $high = ($bracket === 11) ? '80+' : ($low . '–' . ($low + 4));
-        $vetCode = "M{$bracket}/F{$bracket} ({$high})";
-        $divLabel = "Veterans / Masters · {$vetCode}";
-    } elseif ($compAge >= 21) {
-        $divLabel = 'Senior (21+)';
+        $bracket = min(6, (int)floor(($compAge - 35) / 5) + 1);
+        $low = 35 + ($bracket - 1) * 5;
+        $high = ($bracket === 6) ? '60+' : ($low . '–' . ($low + 4));
+        $vetCode = "Ultra {$bracket} ({$high})";
+        $divLabel = "Veterans / Ultra (35+) · {$vetCode}";
     } elseif ($compAge >= 18) {
-        $divLabel = 'Junior (18–20)';
+        $divLabel = 'Senior (17+/18+)';
     } elseif ($compAge >= 15) {
-        $divLabel = 'Cadet (15–17)';
-    } elseif ($compAge >= 13) {
-        $divLabel = 'Senior Boys / Girls (13–14)';
+        $divLabel = 'Junior (15–17)';
+    } elseif ($compAge >= 12) {
+        $divLabel = 'Cadet (12–14)';
     } else {
-        $divLabel = 'Kids / Mons (Under 13)';
+        $divLabel = 'Youth / Kids (Under 12)';
     }
 
     return [
@@ -1301,18 +1299,13 @@ function fight_normalize_event_level(?string $level): string {
 
 function fight_division_presets(): array {
     return [
-        'Senior Men',
-        'Senior Women',
-        'Senior Open Weight',
-        'Veterans / Masters',
-        'Veterans Men',
-        'Veterans Women',
-        'Junior (U21)',
-        'Cadet (U18)',
-        'Senior Boys / Girls (U15)',
-        'Kyu Grades',
-        'Dan Grades',
-        'Adaptive / VI (J1/J2)',
+        'Youth / Kids (Under 12)',
+        'Cadet (12–14)',
+        'Junior (15–17)',
+        'Senior (17+/18+) — Men',
+        'Senior (17+/18+) — Women',
+        'Veterans / Ultra (35+)',
+        'Adaptive / Para-TKD',
     ];
 }
 
@@ -1741,20 +1734,14 @@ function user_fight_stats(int $userId): array {
 function judo_weight_classes(): array {
     return [
         '' => '— Not Set —',
-        '-60 kg (Men / U21)' => '-60 kg (IJF Men)',
-        '-66 kg (Men / U21)' => '-66 kg (IJF Men)',
-        '-73 kg (Men / U21)' => '-73 kg (IJF Men)',
-        '-81 kg (Men / U21)' => '-81 kg (IJF Men)',
-        '-90 kg (Men / U21)' => '-90 kg (IJF Men)',
-        '-100 kg (Men / U21)' => '-100 kg (IJF Men)',
-        '+100 kg (Men / U21)' => '+100 kg (IJF Men Heavyweight)',
-        '-48 kg (Women / U21)' => '-48 kg (IJF Women)',
-        '-52 kg (Women / U21)' => '-52 kg (IJF Women)',
-        '-57 kg (Women / U21)' => '-57 kg (IJF Women)',
-        '-63 kg (Women / U21)' => '-63 kg (IJF Women)',
-        '-70 kg (Women / U21)' => '-70 kg (IJF Women)',
-        '-78 kg (Women / U21)' => '-78 kg (IJF Women)',
-        '+78 kg (Women / U21)' => '+78 kg (IJF Women Heavyweight)',
+        '-58 kg (Men Flyweight)' => '-58 kg (WT Olympic Men)',
+        '-68 kg (Men Featherweight)' => '-68 kg (WT Olympic Men)',
+        '-80 kg (Men Welterweight)' => '-80 kg (WT Olympic Men)',
+        '+80 kg (Men Heavyweight)' => '+80 kg (WT Olympic Men)',
+        '-49 kg (Women Flyweight)' => '-49 kg (WT Olympic Women)',
+        '-57 kg (Women Featherweight)' => '-57 kg (WT Olympic Women)',
+        '-67 kg (Women Welterweight)' => '-67 kg (WT Olympic Women)',
+        '+67 kg (Women Heavyweight)' => '+67 kg (WT Olympic Women)',
         'Open Weight' => 'Open Weight (Unrestricted)',
     ];
 }

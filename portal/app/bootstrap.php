@@ -95,7 +95,7 @@ function fmt_dt(?string $utc, string $fmt = 'j M Y, g:i a'): string {
 }
 
 // ---- Session & CSRF --------------------------------------------------------
-session_name('judo_syllabus_sess');
+session_name('tkd_syllabus_sess');
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => (BASE_PATH === '' ? '/' : BASE_PATH . '/'),

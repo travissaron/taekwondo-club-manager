@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Quick local preview for Judo Club Manager (Whitelabel)
+# Quick local preview for Taekwondo Club Manager (Whitelabel)
 cd "$(dirname "$BASH_SOURCE")"
 PORT="${1:-8080}"
 
-echo "🥋 Starting Judo Club Manager on http://localhost:$PORT ..."
+echo "🥋 Starting Taekwondo Club Manager on http://localhost:$PORT ..."
 echo "Press Ctrl+C to stop the server."
 echo ""
 

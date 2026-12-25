@@ -133,67 +133,38 @@ $nextSlug = ($currentIndex < count($allGrades) - 1) ? $allGrades[$currentIndex +
     </div>
 
     <div class="panel">
-      <h2>Official Demonstration Videos</h2>
-      <p class="intro small">Watch the sequential Gokyo recitation reel or jump straight to this grade's 8 Kodokan throws in canonical order:</p>
+      <h2>Taekwondo Reference Libraries</h2>
+      <p class="intro small">Jump to the Kibon basics, Taegeuk &amp; Yudanja Poomsae, and Kyorugi scoring references:</p>
       <div class="companion">
-        <?php
-          $gradeToGokyo = [
-            '5th-kyu' => ['ikkyo', '▶ Auto-Play Dai-Ikkyo (8 Throws in Order)'],
-            '4th-kyu' => ['nikyo', '▶ Auto-Play Dai-Nikyo (8 Throws in Order)'],
-            '3rd-kyu' => ['sankyo', '▶ Auto-Play Dai-Sankyo (8 Throws in Order)'],
-            '2nd-kyu' => ['yonkyo', '▶ Auto-Play Dai-Yonkyo (8 Throws in Order)'],
-            '1st-kyu' => ['gokyo', '▶ Auto-Play Dai-Gokyo (8 Throws in Order)'],
-            '1st-dan' => ['all', '▶ Auto-Play All 40 Gokyo Throws in Order'],
-          ];
-          if (isset($gradeToGokyo[$slug])):
-            [$gKey, $gLabel] = $gradeToGokyo[$slug];
-        ?>
-        <a href="<?= e(url('/gokyo#play-' . $gKey)) ?>" class="video-link" style="background:var(--accent-ghost); border-color:var(--accent-border);">
-          <span><strong><?= e($gLabel) ?></strong></span>
-          <small>Kodokan Auto-Reel</small>
+        <a href="<?= e(url('/kibon')) ?>" class="video-link">
+          <span>🥋 Kibon — Stances, Blocks &amp; Kicks</span>
+          <small>All Kup/Dan</small>
         </a>
-        <?php endif; ?>
-        <a href="https://www.youtube.com/watch?v=uJ-4pOtwFMg" target="_blank" rel="noopener" class="video-link">
-          <span>🇯🇵 Gokyo 40 Throws Spoken in Japanese (5 min)</span>
-          <small>JudoWayOfLife</small>
+        <a href="<?= e(url('/kata')) ?>" class="video-link">
+          <span>📜 Taegeuk &amp; Yudanja Poomsae</span>
+          <small>Forms Library</small>
         </a>
-        <a href="<?= e(url('/gokyo')) ?>" class="video-link">
-          <span>🥋 Kodokan Gokyo Interactive Player</span>
-          <small>All 5 Groups</small>
-        </a>
-        <a href="https://youtu.be/6HpFXUKxcDw" target="_blank" rel="noopener" class="video-link">
-          <span>📜 Nage-no-Kata Demonstration</span>
-          <small>Kodokan Kata</small>
-        </a>
-        <a href="https://youtu.be/-wWofHkMC7M" target="_blank" rel="noopener" class="video-link">
-          <span>🤼 Katame-Waza Groundwork</span>
-          <small>IJF Academy</small>
+        <a href="<?= e(url('/officiating')) ?>" class="video-link">
+          <span>⚖️ Kyorugi Scoring &amp; Kyokpa Breaking</span>
+          <small>WT Rules</small>
         </a>
       </div>
     </div>
 
     <div class="panel">
-      <h2>Related Documents</h2>
+      <h2>Related Resources</h2>
       <div class="companion">
-        <a href="<?= e(url('/doc/download/grading_policy')) ?>" target="_blank" rel="noopener">
-          <span>📄 Judo Australia Grading Policy</span>
-          <small>National Standard</small>
+        <a href="<?= e(url('/fundamentals')) ?>">
+          <span>⛩️ Five Tenets &amp; Dojang Etiquette</span>
+          <small>Foundation</small>
         </a>
-        <a href="<?= e(url('/doc/download/definitions')) ?>" target="_blank" rel="noopener">
-          <span>📖 Kodokan Technique Definitions</span>
-          <small>Terminology</small>
+        <a href="<?= e(url('/terminology')) ?>">
+          <span>📖 Korean Terminology Glossary</span>
+          <small>Reference</small>
         </a>
-        <a href="https://78884ca60822a34fb0e6-082b8fd5551e97bc65e327988b444396.ssl.cf3.rackcdn.com/up/2022/03/IJF_Sport_and_Organisation_Rul-1646858825.pdf" target="_blank" rel="noopener">
-          <span>⚖️ IJF Sport &amp; Organisation Rules (PDF)</span>
-          <small>Refereeing</small>
-        </a>
-        <a href="https://www.ausjudo.com.au/refereeing/" target="_blank" rel="noopener">
-          <span>🇯🇵 Judo Australia Refereeing</span>
-          <small>ausjudo.com.au</small>
-        </a>
-        <a href="https://www.ausjudo.com.au/coach-accreditation/" target="_blank" rel="noopener">
-          <span>🎓 Judo Australia Coach Accreditation</span>
-          <small>Coaching</small>
+        <a href="<?= e(url('/adaptive')) ?>">
+          <span>♿ Adaptive Taekwondo (Para-TKD)</span>
+          <small>Inclusive</small>
         </a>
         <a href="<?= e(url('/certificate')) ?>">
           <span>🪪 View Your Grading Slip</span>
