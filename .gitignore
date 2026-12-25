@@ -1,0 +1,34 @@
+# Environment & Secrets
+portal/.env
+.env
+.ftp-env
+
+# Live Database & Backups
+portal/data/*.sqlite
+portal/data/*.sqlite-*
+portal/data/*.db
+backups/*
+!backups/.gitkeep
+
+# Club-Uploaded Assets & Media
+portal/assets/uploads/*
+!portal/assets/uploads/.gitkeep
+portal/assets/img/uploads/*
+!portal/assets/img/uploads/.gitkeep
+portal/videos/*.mp4
+portal/videos/*.webm
+portal/posters/*.jpg
+portal/posters/*.png
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Internal Audits, Packaging & Private Uploads
+audit/
+security/
+dist/
+portal/data/uploads/*
+!portal/data/uploads/.gitkeep
+*.bak.json

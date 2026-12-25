@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Generic Sensei Mitome-in Seal Placeholder">
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#B91C1C" stroke-width="5"/>
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="60" y="46" font-family="'Noto Serif JP', 'Hiragino Mincho ProN', serif" font-size="24" font-weight="700" fill="#B91C1C" text-anchor="middle">師</text>
+  <text x="60" y="74" font-family="'Noto Serif JP', 'Hiragino Mincho ProN', serif" font-size="24" font-weight="700" fill="#B91C1C" text-anchor="middle">範</text>
+  <text x="60" y="97" font-family="sans-serif" font-size="8" font-weight="700" letter-spacing="1" fill="#B91C1C" text-anchor="middle" opacity="0.75">SENSEI</text>
+</svg>

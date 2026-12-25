@@ -1,0 +1,24 @@
+{
+  "discipline": "Kodokan Judo",
+  "category": "Kappō (活法)",
+  "historical_context": "Developed as an integral counterpart to Sappō (methods of injury/immobilization), Kappō consists of traditional first-aid and resuscitation methods designed to counter the effects of choking (shime-waza) or physical shock during training.",
+  "status_in_modern_judo": "While historically standard curriculum for high-ranking judoka, modern sports safety practices prioritize standard emergency medical protocols (such as CPR and professional medical evaluation) over traditional revival techniques.",
+  "major_historical_classifications": [
+    {
+      "method_group": "Sasone-katsu",
+      "kanji": "誘い活",
+      "description": "Traditional methods utilized when unconsciousness occurs while in a seated position."
+    },
+    {
+      "method_group": "Eri-katsu",
+      "kanji": "襟活",
+      "description": "Techniques utilizing the lapel or collar area to assist in restoring normal respiration."
+    },
+    {
+      "method_group": "Sō-katsu",
+      "kanji": "総活",
+      "description": "General or composite methods applied when the subject is in a recumbent position."
+    }
+  ],
+  "safety_note": "Due to the physiological risks associated with hypoxia and airway restriction, actual practice or demonstration of resuscitation must comply with modern sports medicine guidelines and certified first-aid standards."
+}

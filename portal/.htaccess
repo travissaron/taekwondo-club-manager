@@ -1,0 +1,10 @@
+# Protect system directories
+RewriteEngine On
+
+# Block access to protected directories and files
+RewriteRule ^(app|data|\.env) - [F,L]
+
+# Route all non-file requests to front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,237 @@
+{
+  "metadata": {
+    "source": "Illustrated Kodokan Judo (Kodansha, 1955)",
+    "syllabus_module": "Atemi-waza & Kyusho",
+    "kanji_title": "当て身技・急所"
+  },
+  "atemi_waza": {
+    "ude_ate": {
+      "japanese": "腕当て",
+      "english": "Arm & Hand Strikes",
+      "techniques": [
+        {
+          "romaji": "Empi-uchi",
+          "kanji": "猿臂打",
+          "english": "Elbow strike"
+        },
+        {
+          "romaji": "Kami-ate",
+          "kanji": "上当て",
+          "english": "Upward strike"
+        },
+        {
+          "romaji": "Kirioroshi",
+          "kanji": "斬り下ろし",
+          "english": "Downward knife-hand strike (tegatana)"
+        },
+        {
+          "romaji": "Naname-ate",
+          "kanji": "斜め当て",
+          "english": "Diagonal / front-crossing strike"
+        },
+        {
+          "romaji": "Naname-uchi",
+          "kanji": "斜め打",
+          "english": "Slanting knife-hand strike"
+        },
+        {
+          "romaji": "Ryogan-tsuki",
+          "kanji": "両眼突き",
+          "english": "Two-finger thrust to both eyes"
+        },
+        {
+          "romaji": "Shimo-tsuki",
+          "kanji": "下突き",
+          "english": "Downward punch / thrust"
+        },
+        {
+          "romaji": "Tsukiage",
+          "kanji": "突き上げ",
+          "english": "Rising uppercut punch"
+        },
+        {
+          "romaji": "Tsukidashi",
+          "kanji": "突き出し",
+          "english": "Fingertip thrust"
+        },
+        {
+          "romaji": "Tsukkake",
+          "kanji": "突っ掛け",
+          "english": "Straight punch"
+        },
+        {
+          "romaji": "Uchioroshi",
+          "kanji": "打ち下ろし",
+          "english": "Downward hammer-fist or fist strike"
+        },
+        {
+          "romaji": "Ushiro-ate",
+          "kanji": "後ろ当て",
+          "english": "Rear elbow strike"
+        },
+        {
+          "romaji": "Ushiro-sumi-tsuki",
+          "kanji": "後ろ隅突き",
+          "english": "Rear-corner punch / strike"
+        },
+        {
+          "romaji": "Ushiro-tsuki",
+          "kanji": "後ろ突き",
+          "english": "Rear punch over the shoulder or to the torso"
+        },
+        {
+          "romaji": "Ushiro-uchi",
+          "kanji": "後ろ打",
+          "english": "Rear back-fist or knife-hand strike"
+        },
+        {
+          "romaji": "Yoko-ate",
+          "kanji": "横当て",
+          "english": "Side elbow or palm strike"
+        },
+        {
+          "romaji": "Yoko-uchi",
+          "kanji": "横打",
+          "english": "Side knife-hand or back-fist strike"
+        }
+      ]
+    },
+    "ashi_ate": {
+      "japanese": "足当て",
+      "english": "Leg, Knee & Foot Strikes",
+      "techniques": [
+        {
+          "romaji": "Mae-ate",
+          "kanji": "前当て",
+          "english": "Front knee strike"
+        },
+        {
+          "romaji": "Mae-geri",
+          "kanji": "前蹴り",
+          "english": "Front snap or thrust kick"
+        },
+        {
+          "romaji": "Naname-geri",
+          "kanji": "斜め蹴り",
+          "english": "Diagonal / roundhouse-angle kick"
+        },
+        {
+          "romaji": "Taka-geri",
+          "kanji": "高蹴り",
+          "english": "High front kick"
+        },
+        {
+          "romaji": "Ushiro-geri",
+          "kanji": "後ろ蹴り",
+          "english": "Rear kick"
+        },
+        {
+          "romaji": "Yoko-geri",
+          "kanji": "横蹴り",
+          "english": "Side kick"
+        }
+      ]
+    }
+  },
+  "kyusho": {
+    "japanese": "急所",
+    "english": "Vital Points",
+    "points": [
+      {
+        "romaji": "Tento",
+        "kanji": "天倒",
+        "location": "Crown / top of the head (fontanelle)"
+      },
+      {
+        "romaji": "Uto",
+        "kanji": "烏兎",
+        "location": "Bridge of the nose / between the eyes"
+      },
+      {
+        "romaji": "Jinchu",
+        "kanji": "人中",
+        "location": "Philtrum (base of the nose / upper lip)"
+      },
+      {
+        "romaji": "Kasumi",
+        "kanji": "霞",
+        "location": "Temples"
+      },
+      {
+        "romaji": "Gansei",
+        "kanji": "眼睛",
+        "location": "Eyes"
+      },
+      {
+        "romaji": "Dokko",
+        "kanji": "独鈷",
+        "location": "Mastoid process (hollow behind the ear)"
+      },
+      {
+        "romaji": "Kachikake / Gekon",
+        "kanji": "勝ち掛け / 下唇",
+        "location": "Point of the chin / hollow below lower lip"
+      },
+      {
+        "romaji": "Murasame / Shofu",
+        "kanji": "村雨 / 松風",
+        "location": "Sides of the neck (carotid / brachial region)"
+      },
+      {
+        "romaji": "Hichu",
+        "kanji": "秘中",
+        "location": "Throat / suprasternal notch"
+      },
+      {
+        "romaji": "Danchu",
+        "kanji": "膻中",
+        "location": "Center of the sternum"
+      },
+      {
+        "romaji": "Suigetsu",
+        "kanji": "水月",
+        "location": "Solar plexus"
+      },
+      {
+        "romaji": "Denko",
+        "kanji": "電光",
+        "location": "Right floating ribs (liver region)"
+      },
+      {
+        "romaji": "Tsukikage",
+        "kanji": "月影",
+        "location": "Left floating ribs (spleen region)"
+      },
+      {
+        "romaji": "Myojo",
+        "kanji": "明星",
+        "location": "Lower abdomen (approx. 3–4 cm below the navel)"
+      },
+      {
+        "romaji": "Tsurigane",
+        "kanji": "釣鐘",
+        "location": "Groin / testicles"
+      },
+      {
+        "romaji": "Koei / Kyoei",
+        "kanji": "脇影",
+        "location": "Armpit / axillary nerve plexus"
+      },
+      {
+        "romaji": "Hijizume",
+        "kanji": "肘詰め",
+        "location": "Inside of the elbow joint"
+      },
+      {
+        "romaji": "Uchikurobushi",
+        "kanji": "内踝",
+        "location": "Inner ankle bone (medial malleolus)"
+      },
+      {
+        "romaji": "Kori",
+        "kanji": "甲利",
+        "location": "Instep / dorsum of the foot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Generic Judo Club Emblem">
+  <circle cx="60" cy="60" r="56" fill="#1B2A4A"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#D97706" stroke-width="3"/>
+  <circle cx="60" cy="60" r="41" fill="none" stroke="#F8FAFC" stroke-width="1" opacity="0.35"/>
+  <text x="60" y="54" font-family="'Noto Serif JP', 'Hiragino Mincho ProN', serif" font-size="30" font-weight="700" fill="#F8FAFC" text-anchor="middle">柔</text>
+  <text x="60" y="88" font-family="'Noto Serif JP', 'Hiragino Mincho ProN', serif" font-size="30" font-weight="700" fill="#F8FAFC" text-anchor="middle">道</text>
+</svg>
