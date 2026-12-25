@@ -17,23 +17,22 @@ foreach ($todayCheckins as $c) {
     $checkedIds[(int)$c['user_id']] = $c;
 }
 $sessionOptions = [
-    'Dojo Mat Session|Junior / Kids Judo Class|60' => '🥋 Junior / Kids Judo Class (60 mins)',
-    'Dojo Mat Session|Teens & Senior Technical Judo|90' => '🥋 Teens & Senior Technical Judo (90 mins)',
-    'Randori / Shiai|Randori & Shiai Squad Session|90' => '🤼 Randori & Shiai Squad Session (90 mins)',
-    'Kata Practice|Kata Practice (Kodomo / Nage / Katame)|60' => '📜 Kata Practice Session (60 mins)',
-    'Grading Seminar / Coaching Clinic|Sensei / Coach Teaching Session|90' => '🎓 Sensei / Coach Teaching & Instruction (90 mins)',
-    'Weights / Strength & Conditioning|Gym Weights / Strength & Conditioning|60' => '🏋️ Gym Weights / Strength & Conditioning (60 mins)',
+    'Dojang Class|Junior / Kids Taekwondo Class|60' => '🥋 Junior / Kids Taekwondo Class (60 mins)',
+    'Dojang Class|Teens & Adults Technical Class|90' => '🥋 Teens &amp; Adults Technical Class (90 mins)',
+    'Kyorugi / Sparring|Kyorugi / Sparring Squad|90' => '🦵 Kyorugi / Sparring Squad (90 mins)',
+    'Poomsae Practice|Poomsae & Forms Session|60' => '📜 Poomsae &amp; Forms Session (60 mins)',
+    'Grading Seminar / Coaching Clinic|Sabumnim / Coach Teaching Session|90' => '🎓 Sabumnim / Coach Teaching Session (90 mins)',
+    'Weights / Strength & Conditioning|Gym Weights / Strength & Conditioning|60' => '🏋️ Gym Weights / Strength &amp; Conditioning (60 mins)',
     'Running / Cardio / Roadwork|Cardio / Conditioning Circuit|45' => '🏃 Cardio / Conditioning Circuit (45 mins)',
-    'Cross-Training (BJJ / Wrestling / MMA)|Cross-Training / Open Mat|90' => '🥊 Cross-Training / Open Mat (90 mins)',
 ];
 ?>
 
 <div class="mod-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
   <div>
     <div class="eyebrow"><?= e(term('venue')) ?> Entrance Tablet Kiosk · 道場受付 (<?= e(date('l, j F Y')) ?>)</div>
-    <h1 style="margin-bottom:6px;">Judoka Self Sign-In</h1>
+    <h1 style="margin-bottom:6px;"><?= e(term('member')) ?> Self Sign-In</h1>
     <p class="lede" style="margin-bottom:0;">
-      Welcome to the dojo! Select your class below and tap your name to sign onto the mat. Your attendance is automatically credited to your Training Log.
+      Welcome to the <?= e(strtolower(term('venue'))) ?>! Select your class below and tap your name to sign onto the mat. Your attendance is automatically credited to your Training Log.
     </p>
   </div>
   <div style="text-align:right;">
@@ -45,16 +44,16 @@ $sessionOptions = [
 
 <?php if (!$kioskUnlocked): ?>
   <div class="auth-card" style="margin: 24px auto;">
-    <h2>Activate Dojo Entrance Kiosk</h2>
+    <h2>Activate <?= e(term('venue')) ?> Entrance Kiosk</h2>
     <p class="small muted">
-      Enter the Global Dojo Kiosk PIN to lock this tablet into Student Self Sign-In mode (all other portal navigation will be locked until unlocked by a PIN).
+      Enter the Global <?= e(term('venue')) ?> Kiosk PIN to lock this tablet into Student Self Sign-In mode (all other portal navigation will be locked until unlocked by a PIN).
     </p>
     <form method="post" action="<?= e(url('/kiosk')) ?>" class="stack">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="unlock_kiosk">
       <label>
-        Global Dojo Kiosk PIN
-        <input type="password" name="kiosk_passcode" required autofocus placeholder="Enter dojo kiosk PIN" class="input-text">
+        Global <?= e(term('venue')) ?> Kiosk PIN
+        <input type="password" name="kiosk_passcode" required autofocus placeholder="Enter <?= e(strtolower(term('venue'))) ?> kiosk PIN" class="input-text">
       </label>
       <button type="submit" class="btn primary">Activate &amp; Lock Kiosk on This Device &rarr;</button>
     </form>
@@ -62,7 +61,7 @@ $sessionOptions = [
       <form method="post" action="<?= e(url('/kiosk')) ?>" style="margin-top:12px;">
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="activate_kiosk_sensei">
-        <button type="submit" class="btn" style="width:100%;">🔒 Lock Device into Kiosk Mode Now (Sensei)</button>
+        <button type="submit" class="btn" style="width:100%;">🔒 Lock Device into Kiosk Mode Now (<?= e(term('instructor')) ?>)</button>
       </form>
     <?php endif; ?>
   </div>
@@ -70,9 +69,9 @@ $sessionOptions = [
 
   <?php if (!empty($pendingSensei)): ?>
     <div class="auth-card" style="margin: 24px auto; border:2px solid var(--accent);">
-      <h2>Sensei / Admin Password Confirmation</h2>
+      <h2><?= e(term('instructor')) ?> / Admin Password Confirmation</h2>
       <p class="small muted">
-        PIN recognised for <strong><?= e($pendingSensei['name']) ?></strong>. Enter your account password to unlock the kiosk and sign in to the Sensei Portal.
+        PIN recognised for <strong><?= e($pendingSensei['name']) ?></strong>. Enter your account password to unlock the kiosk and sign in to the <?= e(term('nav_instructor_portal')) ?>.
       </p>
       <form method="post" action="<?= e(url('/kiosk')) ?>" class="stack">
         <?= csrf_field() ?>
@@ -104,12 +103,12 @@ $sessionOptions = [
         </div>
         <div id="kiosk-fb-more-box" style="display:none; margin-top:8px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
           <label>
-            What would you like to share with your Sensei?
+            What would you like to share with your <?= e(term('instructor')) ?>?
             <textarea name="comment" rows="3" placeholder="Share how your body feels, something you loved, or something to discuss..."></textarea>
           </label>
           <label style="flex-direction:row; align-items:center; gap:8px; font-weight:600; margin-top:8px; cursor:pointer;">
             <input type="checkbox" name="want_contact" value="1">
-            Do you want to be contacted by a Sensei?
+            Do you want to be contacted by a <?= e(term('instructor')) ?>?
           </label>
           <div style="margin-top:10px; display:flex; gap:8px;">
             <button type="submit" name="rating" value="Something to say" class="btn primary">Send Feedback &amp; Continue</button>
@@ -188,7 +187,7 @@ $sessionOptions = [
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="checkin">
             <input type="hidden" name="user_id" value="<?= $mid ?>">
-            <input type="hidden" name="session_spec" class="kiosk-session-input" value="Dojo Mat Session|Teens & Senior Technical Judo|90">
+            <input type="hidden" name="session_spec" class="kiosk-session-input" value="Dojang Class|Teens & Adults Technical Class|90">
 
             <?php if ($hasPin): ?>
               <input type="password" name="member_pin" placeholder="4-digit PIN" maxlength="8" required
@@ -228,7 +227,7 @@ $sessionOptions = [
       <div class="panel">
         <h3>Unlock / Exit Kiosk Mode</h3>
         <p class="small muted">
-          Enter the <strong>Global Kiosk PIN</strong> to log out and return to the Login screen, or enter an <strong>Admin/Sensei personal PIN</strong> to unlock and sign straight into your account.
+          Enter the <strong>Global Kiosk PIN</strong> to log out and return to the Login screen, or enter an <strong>Admin/<?= e(term('instructor')) ?> personal PIN</strong> to unlock and sign straight into your account.
         </p>
         <form method="post" action="<?= e(url('/kiosk')) ?>" class="stack" style="gap:8px;">
           <?= csrf_field() ?>

@@ -15,7 +15,7 @@ $target = $certUser ?? $user;
 $isSenseiViewingOther = ((int)$target['id'] !== (int)$user['id']);
 $pathway = $fields['pathway'] ?? 'Competition Pathway';
 $points = $fields['points'] ?? '0';
-$dojo = $fields['dojo'] ?? club_setting('club_name', 'Your Judo Club');
+$dojo = $fields['dojo'] ?? club_setting('club_name', 'Your Club');
 $curGrade = $gradeCtx['current_grade'];
 
 $examinerName = $examiner['name'] ?? 'Head ' . term('instructor');
@@ -53,12 +53,12 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
   <div class="cert-border">
     <div class="cert-head">
       <div class="cert-kanji-banner">
-        <span>精力善用</span>
+        <span>Courtesy</span>
         <span class="cert-logo-circle"><?= e(club_setting('club_kanji', '柔道場')) ?></span>
-        <span>自他共栄</span>
+        <span>Indomitable Spirit</span>
       </div>
       <h2><?= e($dojo) ?></h2>
-      <div class="cert-subhead">Kyu &amp; Dan Grading Assessment &amp; Equivalency Record</div>
+      <div class="cert-subhead">Kup &amp; Dan Grading Assessment &amp; Equivalency Record</div>
       <div class="small muted" style="margin-top:4px;">
         <?= e(club_setting('club_affiliation')) ?>
       </div>
@@ -67,7 +67,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
     <div class="cert-body">
       <div class="cert-field-row">
         <div class="cert-field">
-          <label>Judoka Name</label>
+          <label><?= e(term('member')) ?> Name</label>
           <div class="val highlight"><?= e($target['name']) ?></div>
         </div>
         <div class="cert-field">
@@ -86,7 +86,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
           <div class="val bold">
             <?= e(ucfirst(str_replace('-', ' ', $target['belt_rank']))) ?> Belt
             <?php if (!empty($target['mon_rank'])): ?>
-              <div class="small muted">Junior Mon: <?= e($target['mon_rank']) ?></div>
+              <div class="small muted">Junior / Poom: <?= e($target['mon_rank']) ?></div>
             <?php endif; ?>
             <?php if (!empty($target['advanced_track'])): ?>
               <span class="badge" style="background:var(--gold-bg); color:#92400E;">★ Advanced Grade</span>
@@ -98,8 +98,8 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
           <div class="val"><?= e(format_pathway_label($pathway)) ?></div>
         </div>
         <div class="cert-field">
-          <label>Contest Pathway / Shiai Points</label>
-          <div class="val bold"><?= e($points) ?> Pathway pts <span class="muted small">(Shiai Log: <?= $fightStats['combined_shiai_points'] ?> pts)</span></div>
+          <label>Contest Pathway / <?= e(term('bout')) ?> Points</label>
+          <div class="val bold"><?= e($points) ?> Pathway pts <span class="muted small">(<?= e(term('bout')) ?> Log: <?= $fightStats['combined_shiai_points'] ?> pts)</span></div>
         </div>
       </div>
 
@@ -107,13 +107,13 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
         <h3>Technical Syllabus &amp; Training Completion</h3>
         <p style="margin-bottom:6px;">
           • <strong>Current Grade (<?= e($curGrade['name']) ?>):</strong> Completed <strong><?= $currentGradeStats['done'] ?> of <?= $currentGradeStats['total'] ?> (<?= $currentGradeStats['pct'] ?>%)</strong> prescribed requirements.
-          <em>(<?= e($curGrade['equivalency'] ?? 'Equates to Judo Australia national standard') ?>)</em>
+          <em>(<?= e($curGrade['equivalency'] ?? 'Club &amp; federation standard') ?>)</em>
         </p>
         <p style="margin-bottom:6px;">
-          • <strong>Overall Shodan (1st Dan) Curriculum:</strong> Completed <strong><?= $stats['done'] ?> of <?= $stats['total'] ?> (<?= $stats['pct'] ?>%)</strong> cumulative syllabus items across Nage-waza, sequential Japanese recitation, Katame-waza, and Kata.
+          • <strong>Overall Black Belt (1st Dan) Curriculum:</strong> Completed <strong><?= $stats['done'] ?> of <?= $stats['total'] ?> (<?= $stats['pct'] ?>%)</strong> cumulative curriculum items across stances, kicks, poomsae, and kyorugi.
         </p>
         <p style="margin-bottom:0;">
-          • <strong>Recorded Activity:</strong> <strong><?= $trainStats['total_hours'] ?> hrs</strong> across <?= (int)$trainStats['total_sessions'] ?> logged training sessions · <strong><?= $fightStats['total'] ?> shiai bouts</strong> (<?= $fightStats['wins'] ?>W – <?= $fightStats['losses'] ?>L).
+          • <strong>Recorded Activity:</strong> <strong><?= $trainStats['total_hours'] ?> hrs</strong> across <?= (int)$trainStats['total_sessions'] ?> logged training sessions · <strong><?= $fightStats['total'] ?> <?= e(strtolower(term('bout'))) ?> bouts</strong> (<?= $fightStats['wins'] ?>W – <?= $fightStats['losses'] ?>L).
         </p>
       </div>
 
@@ -139,7 +139,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
               <td style="padding:8px;" class="bold">
                 <?= e($c['belt_name']) ?>
                 <?php if (!empty($c['kata_performed'])): ?>
-                  <div class="muted small">Kata: <?= e($c['kata_performed']) ?></div>
+                  <div class="muted small">Poomsae: <?= e($c['kata_performed']) ?></div>
                 <?php endif; ?>
               </td>
               <td style="padding:8px;">
@@ -181,7 +181,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
           <div class="sig-label"><?= e($examinerName) ?> — <?= e(term('instructor')) ?> / Examiner Signature</div>
           <div class="sig-title"><?= e($examinerCreds) ?></div>
           <div class="sensei-hanko-wrap" style="margin-top: 10px;">
-            <img src="<?= e($examinerHanko) ?>?v=<?= APP_VERSION ?>" alt="Sensei Personal Seal (Hakubun Mitome-in)" width="60" height="60" class="hanko-seal-stamp">
+            <img src="<?= e($examinerHanko) ?>?v=<?= APP_VERSION ?>" alt="<?= e(term('instructor')) ?> Seal" width="60" height="60" class="hanko-seal-stamp">
             <div class="hanko-label"><?= e(term('instructor')) ?> Seal</div>
           </div>
         </div>
@@ -195,7 +195,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
 
         <div class="cert-hanko-block">
           <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" alt="<?= e($dojo) ?> Kaku-in Seal" width="92" height="92" class="hanko-seal-stamp">
-          <div class="hanko-label"><?= e(club_setting('kakuin_label', 'Official Dojo Kaku-in · 柔道場角印')) ?></div>
+          <div class="hanko-label"><?= e(club_setting('kakuin_label', 'Official Club Seal')) ?></div>
         </div>
       </div>
     </div>
