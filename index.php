@@ -56,7 +56,7 @@ $accentColor = club_setting('accent_color', '#1B2A4A');
     <a href="#tenets">Tenets</a>
     <a href="#curriculum">Kup &amp; Dan</a>
     <a href="<?= e(url('/documents')) ?>">Documents</a>
-    <a href="<?= e(url('/login')) ?>" class="btn primary">Student Sign In &rarr;</a>
+    <a href="<?= e(url('/login')) ?>" class="btn primary">Sign In &rarr;</a>
   </nav>
 </header>
 

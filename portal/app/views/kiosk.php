@@ -29,7 +29,7 @@ $sessionOptions = [
 
 <div class="mod-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
   <div>
-    <div class="eyebrow"><?= e(term('venue')) ?> Entrance Tablet Kiosk · 道場受付 (<?= e(date('l, j F Y')) ?>)</div>
+    <div class="eyebrow"><?= e(term('venue')) ?> Entrance Tablet Kiosk (<?= e(date('l, j F Y')) ?>)</div>
     <h1 style="margin-bottom:6px;"><?= e(term('member')) ?> Self Sign-In</h1>
     <p class="lede" style="margin-bottom:0;">
       Welcome to the <?= e(strtolower(term('venue'))) ?>! Select your class below and tap your name to sign onto the mat. Your attendance is automatically credited to your Training Log.

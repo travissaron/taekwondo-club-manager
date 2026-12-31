@@ -154,3 +154,30 @@ function password_problem(string $p1, string $p2): ?string {
     if (strlen($p1) < 8) return 'Password must be at least 8 characters long.';
     return null;
 }
+
+function password_reset_create(int $userId): string {
+    $token = bin2hex(random_bytes(32));
+    $hash = hash('sha256', $token);
+    $expires = (new DateTimeImmutable('+1 hour', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
+    $stmt = db()->prepare("INSERT INTO password_resets (user_id, token_hash, expires_at, created_at) VALUES (?, ?, ?, ?)");
+    $stmt->execute([$userId, $hash, $expires, now()]);
+    return $token;
+}
+
+function password_reset_find(string $token): ?array {
+    $token = trim($token);
+    if (!preg_match('/^[a-f0-9]{64}$/', $token)) return null;
+    $hash = hash('sha256', $token);
+    $stmt = db()->prepare("SELECT pr.*, u.email, u.name, u.status FROM password_resets pr JOIN users u ON u.id = pr.user_id WHERE pr.token_hash = ? AND pr.used_at IS NULL AND pr.expires_at > ? LIMIT 1");
+    $stmt->execute([$hash, now()]);
+    $row = $stmt->fetch();
+    return $row ?: null;
+}
+
+function password_reset_consume(int $resetId, int $userId, string $email, string $newPassword): void {
+    $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
+    db()->prepare("UPDATE users SET password_hash = ? WHERE id = ?")->execute([$newHash, $userId]);
+    db()->prepare("UPDATE password_resets SET used_at = ? WHERE id = ?")->execute([now(), $resetId]);
+    rate_limit_clear('login', strtolower(trim($email)));
+    log_event('password_reset', $userId, "Password reset completed");
+}

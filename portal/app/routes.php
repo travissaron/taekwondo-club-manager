@@ -334,6 +334,71 @@ if ($path === '/login') {
     exit;
 }
 
+
+// Forgot Password
+if ($path === '/forgot-password') {
+    if (is_logged_in()) redirect('/');
+    $sent = false;
+    $error = null;
+    if ($post) {
+        csrf_check();
+        $email = trim(strtolower($_POST['email'] ?? ''));
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error = 'Please enter a valid email address.';
+        } elseif (rate_limit_blocked('forgot', $email, 5, 900) || rate_limit_blocked('forgot_ip', '', 15, 900)) {
+            $error = 'Too many reset requests. Please wait 15 minutes before trying again.';
+        } else {
+            rate_limit_record('forgot', $email);
+            rate_limit_record('forgot_ip', '');
+            $u = user_find_by_email($email);
+            if ($u && $u['status'] !== 'disabled') {
+                $token = password_reset_create((int)$u['id']);
+                $scheme = is_https() ? 'https' : 'http';
+                $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+                $resetUrl = $scheme . '://' . $host . url('/reset-password?token=' . $token);
+                $clubName = club_setting('club_name', 'DoGymPortal');
+                $fromEmail = club_setting('club_email', 'noreply@' . preg_replace('/:\d+$/', '', $host));
+                $subject = "[$clubName] Password Reset Request";
+                $body = "Hello " . ($u['name'] ?: 'Member') . ",\n\n"
+                    . "A password reset was requested for your $clubName account.\n"
+                    . "Reset your password using the link below (valid for 1 hour):\n\n"
+                    . $resetUrl . "\n\n"
+                    . "If you did not request this, you can safely ignore this email.\n";
+                $headers = "From: $clubName <$fromEmail>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+                @mail($u['email'], $subject, $body, $headers);
+                log_event('password_reset_requested', (int)$u['id'], "Password reset requested");
+            }
+            $sent = true;
+        }
+    }
+    render('forgot_password', ['title' => 'Forgot Password', 'sent' => $sent, 'error' => $error]);
+    exit;
+}
+
+// Reset Password
+if ($path === '/reset-password') {
+    if (is_logged_in()) redirect('/');
+    $token = trim((string)($_POST['token'] ?? $_GET['token'] ?? ''));
+    $resetRow = password_reset_find($token);
+    $error = null;
+    if ($post && $resetRow) {
+        csrf_check();
+        $pw1 = (string)($_POST['new_password'] ?? '');
+        $pw2 = (string)($_POST['new_password2'] ?? '');
+        if (strlen($pw1) < 8) {
+            $error = 'Password must be at least 8 characters.';
+        } elseif ($pw1 !== $pw2) {
+            $error = 'Passwords do not match.';
+        } else {
+            password_reset_consume((int)$resetRow['id'], (int)$resetRow['user_id'], (string)$resetRow['email'], $pw1);
+            flash('ok', 'Your password has been reset. Please sign in.');
+            redirect('/login');
+        }
+    }
+    render('reset_password', ['title' => 'Reset Password', 'token' => $token, 'valid' => (bool)$resetRow, 'error' => $error]);
+    exit;
+}
+
 // Logout
 if ($path === '/logout') {
     if ($post) {

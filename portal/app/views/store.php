@@ -15,15 +15,15 @@ $cats = ['Gi / Uniform', 'Belts', 'Patches', 'Books', 'Merch', 'Membership', 'Ev
 
 <div class="crumbs">
   <?php if ($user && !in_array($user['role'], ['store', 'event_guest'], true)): ?>
-    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Dojo Store &amp; Memberships
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; <?= e(term('venue')) ?> Store &amp; Memberships
   <?php else: ?>
-    Dojo Store &amp; Memberships
+    <?= e(term('venue')) ?> Store &amp; Memberships
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow"><?= e(club_setting('club_name')) ?> Equipment, Uniforms &amp; Memberships · 道場ストア</div>
-  <h1>Dojo Store &amp; Subscriptions</h1>
+  <div class="eyebrow"><?= e(club_setting('club_name')) ?> Equipment, Uniforms &amp; Memberships</div>
+  <h1><?= e(term('venue')) ?> Store &amp; Subscriptions</h1>
   <p class="lede">
     Order club uniforms, belts, patches, study books, and recurring training memberships. Invoices and Stripe online payments are processed via <strong>Dolibarr</strong>.
   </p>

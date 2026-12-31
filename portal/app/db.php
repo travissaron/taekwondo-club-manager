@@ -133,6 +133,16 @@ function db_migrate(): void {
     )");
     $db->exec("CREATE INDEX IF NOT EXISTS idx_login_attempts_lookup ON login_attempts(scope, attempt_key, ip, attempted_at)");
 
+    $db->exec("CREATE TABLE IF NOT EXISTS password_resets (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        token_hash TEXT NOT NULL UNIQUE,
+        expires_at TEXT NOT NULL,
+        used_at TEXT,
+        created_at TEXT NOT NULL
+    )");
+    $db->exec("CREATE INDEX IF NOT EXISTS idx_password_resets_hash ON password_resets(token_hash)");
+
     $db->exec("CREATE TABLE IF NOT EXISTS role_requests (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER NOT NULL,

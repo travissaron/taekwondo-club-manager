@@ -28,5 +28,8 @@
       </label>
       <button class="btn primary" type="submit"><?= e(t('login.submit')) ?> &rarr;</button>
     </form>
+    <div style="margin-top:14px; text-align:center;">
+      <a href="<?= e(url('/forgot-password')) ?>" class="small muted">Forgot your password?</a>
+    </div>
   </div>
 </div>
